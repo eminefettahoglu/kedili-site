@@ -1,6 +1,8 @@
 (() => {
   const introGate = document.getElementById("intro-gate");
   const cloudCurtain = document.getElementById("cloud-curtain");
+  const transitionPaw = document.getElementById("transition-paw");
+  const transitionText = document.getElementById("transition-text");
   const catsStage = document.getElementById("cats-stage");
   const catFood = document.getElementById("cat-food");
   const foodDock = document.querySelector(".food-dock");
@@ -9,7 +11,25 @@
   const replayIntroBtn = document.getElementById("replay-intro-btn");
   const breedsList = document.getElementById("breeds-list");
 
-  // Site açıldığında alt alta listelenecek ve başlangıç ekranında koşacak 12 kedi ırkı
+  // Mini oyun elemanları
+  const openGameBtn = document.getElementById("open-game-btn");
+  const miniGameView = document.getElementById("mini-game-view");
+  const backToCatalogBtn = document.getElementById("back-to-catalog-btn");
+  const gameOverBackBtn = document.getElementById("game-over-back-btn");
+  const restartGameBtn = document.getElementById("restart-game-btn");
+  const gameArena = document.getElementById("game-arena");
+  const playerCatEl = document.getElementById("player-cat");
+  const playerCatFlipEl = document.getElementById("player-cat-flip");
+  const sleepZzzEl = document.getElementById("sleep-zzz");
+  const gameMouseEl = document.getElementById("game-mouse");
+  const gameMouseFlipEl = document.getElementById("game-mouse-flip");
+  const catchCounterEl = document.getElementById("catch-counter");
+  const energyLabelEl = document.getElementById("energy-label");
+  const energyFillEl = document.getElementById("energy-fill");
+  const gameOverOverlay = document.getElementById("game-over-overlay");
+  const gameOverSummary = document.getElementById("game-over-summary");
+  const dpadButtons = document.querySelectorAll(".dpad-btn");
+
   const BREED_CATALOG = [
     {
       id: "van-kedisi",
@@ -324,7 +344,6 @@
     },
   ];
 
-  // Başlangıç ekranında koşacak 12 kedi için şerit ayarları
   const LANE_CONFIGS = [
     { topPct: 10, dir: 1, speed: 122, scale: 0.74 },
     { topPct: 16, dir: -1, speed: 146, scale: 0.78 },
@@ -345,6 +364,7 @@
   let lastFrameTime = 0;
   let isSiteUnlocked = false;
   let transitionTimers = [];
+  let isCloudTransitioning = false;
 
   let dragState = {
     active: false,
@@ -666,6 +686,37 @@
       clearTimeout(timerId);
     }
     transitionTimers = [];
+    isCloudTransitioning = false;
+  }
+
+  function runCloudTransition({ paw = "🐾", message, initialDelay = 0, onMidpoint }) {
+    if (isCloudTransitioning) return;
+    isCloudTransitioning = true;
+
+    if (transitionPaw) transitionPaw.textContent = paw;
+    if (transitionText) transitionText.textContent = message;
+
+    cloudCurtain.classList.remove("is-visible", "is-parting");
+
+    transitionTimers.push(
+      setTimeout(() => {
+        if (cloudCurtain) cloudCurtain.classList.add("is-visible");
+      }, initialDelay)
+    );
+
+    transitionTimers.push(
+      setTimeout(() => {
+        if (typeof onMidpoint === "function") onMidpoint();
+        if (cloudCurtain) cloudCurtain.classList.add("is-parting");
+      }, initialDelay + 1450)
+    );
+
+    transitionTimers.push(
+      setTimeout(() => {
+        if (cloudCurtain) cloudCurtain.classList.remove("is-visible", "is-parting");
+        isCloudTransitioning = false;
+      }, initialDelay + 4000)
+    );
   }
 
   function feedCatAndOpenSite(cat) {
@@ -696,25 +747,16 @@
 
     spawnHeartsAround(cat.el);
 
-    transitionTimers.push(
-      setTimeout(() => {
-        if (cloudCurtain) cloudCurtain.classList.add("is-visible");
-      }, 650)
-    );
-
-    transitionTimers.push(
-      setTimeout(() => {
+    runCloudTransition({
+      paw: "🐾",
+      message: "Hoş geldin! Karnı doyan kedi kapıyı açtı.",
+      initialDelay: 650,
+      onMidpoint: () => {
         if (mainSite) mainSite.hidden = false;
+        if (miniGameView) miniGameView.hidden = true;
         if (introGate) introGate.classList.add("is-opening");
-        if (cloudCurtain) cloudCurtain.classList.add("is-parting");
-      }, 2150)
-    );
-
-    transitionTimers.push(
-      setTimeout(() => {
-        if (cloudCurtain) cloudCurtain.classList.remove("is-visible", "is-parting");
-      }, 4800)
-    );
+      },
+    });
   }
 
   function resetFoodPosition() {
@@ -776,9 +818,11 @@
   }
 
   function resetIntro() {
+    stopMiniGame();
     clearTransitionTimers();
     isSiteUnlocked = false;
     if (mainSite) mainSite.hidden = true;
+    if (miniGameView) miniGameView.hidden = true;
     if (introGate) introGate.classList.remove("is-opening");
     if (cloudCurtain) cloudCurtain.classList.remove("is-visible", "is-parting");
     if (catFood) catFood.classList.remove("is-consumed");
@@ -787,6 +831,369 @@
     lastFrameTime = 0;
     spawnCats();
   }
+
+  // ---------------- FARE YAKALAMA MİNİ OYUNU ----------------
+  const gameState = {
+    active: false,
+    sleeping: false,
+    rafId: null,
+    lastTime: 0,
+    score: 0,
+    energy: 100,
+    cat: { x: 140, y: 180, dir: 1, w: 112, h: 84 },
+    mouse: { x: 460, y: 240, vx: 150, vy: 110, dir: 1, w: 64, h: 44, wanderTimer: 0 },
+    keys: { up: false, down: false, left: false, right: false },
+  };
+
+  function setPlayerCatEyes(mode) {
+    if (!playerCatEl) return;
+    const openEyes = playerCatEl.querySelector(".eyes-open");
+    const happyEyes = playerCatEl.querySelector(".eyes-happy");
+    if (!openEyes || !happyEyes) return;
+
+    if (mode === "sleep") {
+      openEyes.style.display = "none";
+      happyEyes.style.display = "block";
+    } else {
+      openEyes.style.display = "block";
+      happyEyes.style.display = "none";
+    }
+  }
+
+  function updateEnergyUI() {
+    const rounded = Math.max(0, Math.ceil(gameState.energy));
+    if (energyLabelEl) {
+      if (rounded <= 0) {
+        energyLabelEl.textContent = "😴 Enerji: %0 (Uyudu)";
+      } else if (rounded < 35) {
+        energyLabelEl.textContent = `🥱 Yoruluyor: %${rounded}`;
+      } else {
+        energyLabelEl.textContent = `⚡ Enerji: %${rounded}`;
+      }
+    }
+
+    if (energyFillEl) {
+      energyFillEl.style.width = `${rounded}%`;
+      energyFillEl.classList.toggle("is-tired", rounded > 0 && rounded < 45);
+      energyFillEl.classList.toggle("is-exhausted", rounded === 0);
+    }
+
+    if (playerCatEl) {
+      playerCatEl.classList.toggle("is-tired", rounded > 0 && rounded < 40);
+    }
+  }
+
+  function spawnMouseFarFromCat(arenaW, arenaH) {
+    let bestX = arenaW * 0.72;
+    let bestY = arenaH * 0.5;
+    let bestDist = -1;
+
+    for (let i = 0; i < 8; i++) {
+      const candidateX = 30 + Math.random() * Math.max(40, arenaW - gameState.mouse.w - 60);
+      const candidateY = 30 + Math.random() * Math.max(40, arenaH - gameState.mouse.h - 60);
+      const dist = Math.hypot(candidateX - gameState.cat.x, candidateY - gameState.cat.y);
+      if (dist > bestDist) {
+        bestDist = dist;
+        bestX = candidateX;
+        bestY = candidateY;
+      }
+    }
+
+    gameState.mouse.x = bestX;
+    gameState.mouse.y = bestY;
+    const angle = Math.random() * Math.PI * 2;
+    const baseSpeed = 165 + Math.min(gameState.score * 10, 110);
+    gameState.mouse.vx = Math.cos(angle) * baseSpeed;
+    gameState.mouse.vy = Math.sin(angle) * baseSpeed;
+  }
+
+  function renderGameEntities() {
+    if (playerCatEl && playerCatFlipEl) {
+      playerCatEl.style.transform = `translate3d(${gameState.cat.x}px, ${gameState.cat.y}px, 0)`;
+      playerCatFlipEl.style.transform = `scaleX(${gameState.cat.dir})`;
+    }
+    if (gameMouseEl && gameMouseFlipEl) {
+      gameMouseEl.style.transform = `translate3d(${gameState.mouse.x}px, ${gameState.mouse.y}px, 0)`;
+      gameMouseFlipEl.style.transform = `scaleX(${gameState.mouse.dir})`;
+    }
+  }
+
+  function triggerCatSleep() {
+    gameState.active = false;
+    gameState.sleeping = true;
+    gameState.energy = 0;
+    updateEnergyUI();
+
+    if (playerCatEl) {
+      playerCatEl.classList.remove("is-running", "is-tired");
+      playerCatEl.classList.add("is-sleeping");
+    }
+    if (sleepZzzEl) sleepZzzEl.hidden = false;
+    setPlayerCatEyes("sleep");
+
+    if (gameOverSummary) {
+      gameOverSummary.innerHTML = `Koşuşturmaca boyunca toplam <strong>${gameState.score}</strong> fare yakaladın.`;
+    }
+    if (gameOverOverlay) {
+      gameOverOverlay.hidden = false;
+    }
+  }
+
+  function startMiniGame() {
+    if (!gameArena) return;
+    stopMiniGame();
+
+    if (playerCatFlipEl && !playerCatFlipEl.innerHTML.trim()) {
+      playerCatFlipEl.innerHTML = createCatSVG(BREED_CATALOG[6].visual);
+    }
+
+    const rect = gameArena.getBoundingClientRect();
+    const arenaW = Math.max(320, rect.width || window.innerWidth - 40);
+    const arenaH = Math.max(260, rect.height || window.innerHeight - 180);
+
+    gameState.active = true;
+    gameState.sleeping = false;
+    gameState.lastTime = 0;
+    gameState.score = 0;
+    gameState.energy = 100;
+    gameState.keys = { up: false, down: false, left: false, right: false };
+
+    gameState.cat.x = Math.max(24, arenaW * 0.22);
+    gameState.cat.y = Math.max(24, arenaH * 0.45);
+    gameState.cat.dir = 1;
+
+    if (catchCounterEl) catchCounterEl.textContent = "0";
+    if (gameOverOverlay) gameOverOverlay.hidden = true;
+    if (sleepZzzEl) sleepZzzEl.hidden = true;
+    if (playerCatEl) {
+      playerCatEl.classList.remove("is-sleeping", "is-tired", "is-running");
+    }
+    setPlayerCatEyes("open");
+    updateEnergyUI();
+
+    spawnMouseFarFromCat(arenaW, arenaH);
+    renderGameEntities();
+
+    gameState.rafId = requestAnimationFrame(updateMiniGame);
+  }
+
+  function stopMiniGame() {
+    gameState.active = false;
+    if (gameState.rafId) {
+      cancelAnimationFrame(gameState.rafId);
+      gameState.rafId = null;
+    }
+  }
+
+  function updateMiniGame(timestamp) {
+    if (!gameState.active || !gameArena) return;
+
+    if (!gameState.lastTime) gameState.lastTime = timestamp;
+    const dt = Math.min((timestamp - gameState.lastTime) / 1000, 0.05);
+    gameState.lastTime = timestamp;
+
+    const arenaW = gameArena.clientWidth;
+    const arenaH = gameArena.clientHeight;
+
+    // 1. Oyuncu kedisinin yön tuşlarıyla hareketi ve yorulma mekaniği
+    let moveX = 0;
+    let moveY = 0;
+    if (gameState.keys.left) moveX -= 1;
+    if (gameState.keys.right) moveX += 1;
+    if (gameState.keys.up) moveY -= 1;
+    if (gameState.keys.down) moveY += 1;
+
+    const isMoving = moveX !== 0 || moveY !== 0;
+    if (playerCatEl) {
+      playerCatEl.classList.toggle("is-running", isMoving);
+    }
+
+    if (isMoving) {
+      const len = Math.hypot(moveX, moveY);
+      moveX /= len;
+      moveY /= len;
+
+      // Yorgunluk arttıkça kedi biraz yavaşlar
+      const fatigueFactor = 0.58 + 0.42 * (gameState.energy / 100);
+      const catSpeed = 305 * fatigueFactor;
+
+      gameState.cat.x += moveX * catSpeed * dt;
+      gameState.cat.y += moveY * catSpeed * dt;
+
+      if (moveX > 0.05) gameState.cat.dir = 1;
+      if (moveX < -0.05) gameState.cat.dir = -1;
+
+      gameState.cat.x = Math.max(8, Math.min(arenaW - gameState.cat.w - 8, gameState.cat.x));
+      gameState.cat.y = Math.max(8, Math.min(arenaH - gameState.cat.h - 8, gameState.cat.y));
+
+      // Koşarken yakalayamadığı her saniye enerji düşer
+      gameState.energy -= 11.5 * dt;
+    } else {
+      // Dururken bile kovalamaca heyecanından çok hafif yorulur
+      gameState.energy -= 2.2 * dt;
+    }
+
+    if (gameState.energy <= 0) {
+      renderGameEntities();
+      triggerCatSleep();
+      return;
+    }
+
+    updateEnergyUI();
+
+    // 2. Farenin kediden kaçma ve arena içinde gezinme hareketi
+    const catCenterX = gameState.cat.x + gameState.cat.w * 0.5;
+    const catCenterY = gameState.cat.y + gameState.cat.h * 0.5;
+    const mouseCenterX = gameState.mouse.x + gameState.mouse.w * 0.5;
+    const mouseCenterY = gameState.mouse.y + gameState.mouse.h * 0.5;
+
+    const awayX = mouseCenterX - catCenterX;
+    const awayY = mouseCenterY - catCenterY;
+    const distToCat = Math.hypot(awayX, awayY);
+
+    gameState.mouse.wanderTimer -= dt;
+    if (gameState.mouse.wanderTimer <= 0) {
+      gameState.mouse.wanderTimer = 0.55 + Math.random() * 0.7;
+      const randomAngle = Math.random() * Math.PI * 2;
+      gameState.mouse.vx += Math.cos(randomAngle) * 90;
+      gameState.mouse.vy += Math.sin(randomAngle) * 90;
+    }
+
+    // Kedi yaklaştığında fare ters yöne hızlanır
+    if (distToCat < 240 && distToCat > 1) {
+      const fleeStrength = (1 - distToCat / 240) * 520;
+      gameState.mouse.vx += (awayX / distToCat) * fleeStrength * dt;
+      gameState.mouse.vy += (awayY / distToCat) * fleeStrength * dt;
+    }
+
+    const maxMouseSpeed = 235 + Math.min(gameState.score * 10, 115);
+    const currentMouseSpeed = Math.hypot(gameState.mouse.vx, gameState.mouse.vy);
+    if (currentMouseSpeed > maxMouseSpeed) {
+      gameState.mouse.vx = (gameState.mouse.vx / currentMouseSpeed) * maxMouseSpeed;
+      gameState.mouse.vy = (gameState.mouse.vy / currentMouseSpeed) * maxMouseSpeed;
+    } else if (currentMouseSpeed < 120 && currentMouseSpeed > 0.1) {
+      gameState.mouse.vx = (gameState.mouse.vx / currentMouseSpeed) * 120;
+      gameState.mouse.vy = (gameState.mouse.vy / currentMouseSpeed) * 120;
+    }
+
+    gameState.mouse.x += gameState.mouse.vx * dt;
+    gameState.mouse.y += gameState.mouse.vy * dt;
+
+    // Duvarlardan sekme
+    const pad = 12;
+    if (gameState.mouse.x <= pad) {
+      gameState.mouse.x = pad;
+      gameState.mouse.vx = Math.abs(gameState.mouse.vx);
+    } else if (gameState.mouse.x >= arenaW - gameState.mouse.w - pad) {
+      gameState.mouse.x = arenaW - gameState.mouse.w - pad;
+      gameState.mouse.vx = -Math.abs(gameState.mouse.vx);
+    }
+
+    if (gameState.mouse.y <= pad) {
+      gameState.mouse.y = pad;
+      gameState.mouse.vy = Math.abs(gameState.mouse.vy);
+    } else if (gameState.mouse.y >= arenaH - gameState.mouse.h - pad) {
+      gameState.mouse.y = arenaH - gameState.mouse.h - pad;
+      gameState.mouse.vy = -Math.abs(gameState.mouse.vy);
+    }
+
+    if (Math.abs(gameState.mouse.vx) > 8) {
+      gameState.mouse.dir = gameState.mouse.vx >= 0 ? 1 : -1;
+    }
+
+    // 3. Yakalama kontrolü
+    const updatedMouseCenterX = gameState.mouse.x + gameState.mouse.w * 0.5;
+    const updatedMouseCenterY = gameState.mouse.y + gameState.mouse.h * 0.5;
+    const catchDist = Math.hypot(updatedMouseCenterX - catCenterX, updatedMouseCenterY - catCenterY);
+
+    if (catchDist < 54) {
+      gameState.score += 1;
+      if (catchCounterEl) catchCounterEl.textContent = String(gameState.score);
+
+      // Yakalayınca enerji biraz tazelenir
+      gameState.energy = Math.min(100, gameState.energy + 24);
+      updateEnergyUI();
+
+      if (playerCatEl) spawnHeartsAround(playerCatEl);
+      spawnMouseFarFromCat(arenaW, arenaH);
+    }
+
+    renderGameEntities();
+    gameState.rafId = requestAnimationFrame(updateMiniGame);
+  }
+
+  function openMiniGameWithClouds() {
+    clearTransitionTimers();
+    runCloudTransition({
+      paw: "🐭",
+      message: "Oyun başlıyor! Fareyi yakalamaya hazır mısın?",
+      initialDelay: 0,
+      onMidpoint: () => {
+        if (mainSite) mainSite.hidden = true;
+        if (miniGameView) miniGameView.hidden = false;
+        startMiniGame();
+      },
+    });
+  }
+
+  function returnToCatalogWithClouds() {
+    stopMiniGame();
+    clearTransitionTimers();
+    runCloudTransition({
+      paw: "🐾",
+      message: "Kedi Irkları Kataloğuna dönülüyor...",
+      initialDelay: 0,
+      onMidpoint: () => {
+        if (miniGameView) miniGameView.hidden = true;
+        if (mainSite) mainSite.hidden = false;
+      },
+    });
+  }
+
+  function handleKeyChange(event, isPressed) {
+    if (!miniGameView || miniGameView.hidden) return;
+    const key = event.key.toLowerCase();
+
+    if (key === "arrowup" || key === "w") {
+      event.preventDefault();
+      gameState.keys.up = isPressed;
+    } else if (key === "arrowdown" || key === "s") {
+      event.preventDefault();
+      gameState.keys.down = isPressed;
+    } else if (key === "arrowleft" || key === "a") {
+      event.preventDefault();
+      gameState.keys.left = isPressed;
+    } else if (key === "arrowright" || key === "d") {
+      event.preventDefault();
+      gameState.keys.right = isPressed;
+    }
+  }
+
+  window.addEventListener("keydown", (event) => handleKeyChange(event, true));
+  window.addEventListener("keyup", (event) => handleKeyChange(event, false));
+
+  for (const btn of dpadButtons) {
+    const dir = btn.dataset.dir;
+    if (!dir) continue;
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      gameState.keys[dir] = true;
+    });
+    btn.addEventListener("pointerup", () => {
+      gameState.keys[dir] = false;
+    });
+    btn.addEventListener("pointerleave", () => {
+      gameState.keys[dir] = false;
+    });
+    btn.addEventListener("pointercancel", () => {
+      gameState.keys[dir] = false;
+    });
+  }
+
+  if (openGameBtn) openGameBtn.addEventListener("click", openMiniGameWithClouds);
+  if (backToCatalogBtn) backToCatalogBtn.addEventListener("click", returnToCatalogWithClouds);
+  if (gameOverBackBtn) gameOverBackBtn.addEventListener("click", returnToCatalogWithClouds);
+  if (restartGameBtn) restartGameBtn.addEventListener("click", startMiniGame);
 
   if (catFood) {
     catFood.addEventListener("pointerdown", onPointerDown);

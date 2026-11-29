@@ -15,7 +15,6 @@
 <body>
   <!-- Giriş / Kedi Besleme Kapısı -->
   <section id="intro-gate" class="intro-gate" aria-label="Hoş geldiniz ekranı">
-    <!-- Arka plan dekoratif bulutlar ve zemin -->
     <div class="sky-decor" aria-hidden="true">
       <div class="sun"></div>
       <div class="cloud cloud-1"></div>
@@ -25,10 +24,8 @@
       <div class="meadow"></div>
     </div>
 
-    <!-- Koşan kedilerin sahnesi -->
     <div id="cats-stage" class="cats-stage" aria-hidden="true"></div>
 
-    <!-- Ortadaki karşılama ve kedi maması alanı -->
     <div class="welcome-card">
       <h1 class="greeting-title">Merhaba :)</h1>
       <p class="welcome-subtitle">
@@ -47,9 +44,7 @@
           aria-label="Kedi maması. Sürükleyip koşan bir kedinin üzerine götürün."
         >
           <svg class="food-svg" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg">
-            <!-- Gölge -->
             <ellipse cx="60" cy="84" rx="44" ry="8" fill="rgba(90, 55, 30, 0.16)" />
-            <!-- Mama taneleri yığını -->
             <circle cx="42" cy="40" r="9" fill="#9A5B2C" />
             <circle cx="56" cy="34" r="10" fill="#B26D38" />
             <circle cx="72" cy="39" r="9" fill="#8C4E22" />
@@ -57,14 +52,10 @@
             <circle cx="64" cy="45" r="9" fill="#9A5B2C" />
             <circle cx="78" cy="46" r="8" fill="#B26D38" />
             <circle cx="35" cy="47" r="7.5" fill="#8C4E22" />
-            <!-- Minik balık kraker detayı -->
             <ellipse cx="59" cy="30" rx="7" ry="4" fill="#E39D5C" />
             <polygon points="65,30 71,26 71,34" fill="#E39D5C" />
-            <!-- Mama kabı gövdesi -->
             <path d="M18 48 L102 48 L92 80 Q60 88 28 80 Z" fill="#FF7B54" stroke="#C84B31" stroke-width="3" />
-            <!-- Kap ağız kenarı -->
             <ellipse cx="60" cy="48" rx="42" ry="8" fill="none" stroke="#FF9B71" stroke-width="4" />
-            <!-- Kap üzerindeki pati ikonu -->
             <circle cx="60" cy="67" r="5" fill="#FFF3E6" />
             <circle cx="52" cy="60" r="2.6" fill="#FFF3E6" />
             <circle cx="57" cy="57" r="2.6" fill="#FFF3E6" />
@@ -81,11 +72,10 @@
     </div>
   </section>
 
-  <!-- Besleme sonrası bulutların iki yana açıldığı geçiş perdesi -->
+  <!-- Bulut Geçiş Perdesi -->
   <div id="cloud-curtain" class="cloud-curtain" aria-hidden="true">
     <div class="cloud-mist"></div>
 
-    <!-- Arka sisli bulut katmanı (paralaks) -->
     <div class="cloud-wing cloud-wing-left cloud-layer-back">
       <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -116,7 +106,6 @@
       </svg>
     </div>
 
-    <!-- Ön kabarık bulut katmanı -->
     <div class="cloud-wing cloud-wing-left cloud-layer-front">
       <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -158,8 +147,8 @@
     </div>
 
     <div class="transition-message">
-      <span class="transition-paw">🐾</span>
-      <p class="transition-text">Hoş geldin! Karnı doyan kedi kapıyı açtı.</p>
+      <span id="transition-paw" class="transition-paw">🐾</span>
+      <p id="transition-text" class="transition-text">Hoş geldin! Karnı doyan kedi kapıyı açtı.</p>
     </div>
   </div>
 
@@ -167,9 +156,14 @@
   <main id="main-site" class="main-site" hidden>
     <header class="site-header">
       <div class="site-brand">🐾 Kedili Site</div>
-      <button id="replay-intro-btn" class="replay-btn" type="button">
-        Girişi Tekrar İzle
-      </button>
+      <nav class="header-actions" aria-label="Site menüsü">
+        <button id="open-game-btn" class="game-nav-btn" type="button">
+          🐭 Fare Yakalama Oyunu
+        </button>
+        <button id="replay-intro-btn" class="replay-btn" type="button">
+          Girişi Tekrar İzle
+        </button>
+      </nav>
     </header>
 
     <section class="breeds-section" aria-label="Kedi Irkları ve Özellikleri">
@@ -185,7 +179,85 @@
     </section>
   </main>
 
+  <!-- Mini Oyun Ekranı -->
+  <section id="mini-game-view" class="mini-game-view" hidden aria-label="Fare Yakalama Mini Oyunu">
+    <div class="game-hud">
+      <button id="back-to-catalog-btn" class="game-back-btn" type="button">
+        ← Kataloğa Dön
+      </button>
+
+      <div class="energy-hud" aria-label="Kedi enerjisi">
+        <span id="energy-label" class="energy-label">⚡ Enerji: %100</span>
+        <div class="energy-track">
+          <div id="energy-fill" class="energy-fill"></div>
+        </div>
+      </div>
+
+      <div class="score-badge" aria-live="polite">
+        🐭 Yakalanan: <strong id="catch-counter">0</strong>
+      </div>
+    </div>
+
+    <div id="game-arena" class="game-arena">
+      <div class="arena-decor" aria-hidden="true"></div>
+
+      <!-- Oyuncu Kedisi -->
+      <div id="player-cat" class="player-cat" aria-label="Oyuncu kedisi">
+        <div id="player-cat-flip" class="player-cat-flip"></div>
+        <span id="sleep-zzz" class="sleep-zzz" hidden>Zzz...</span>
+      </div>
+
+      <!-- Kaçan Fare -->
+      <div id="game-mouse" class="game-mouse" aria-label="Kaçan fare">
+        <div id="game-mouse-flip" class="game-mouse-flip">
+          <svg class="mouse-svg" viewBox="0 0 80 54" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="45" rx="22" ry="4.5" fill="rgba(60, 45, 35, 0.16)" />
+            <path d="M18 33 Q4 28 7 16" fill="none" stroke="#F497A9" stroke-width="3" stroke-linecap="round" />
+            <ellipse cx="38" cy="32" rx="19" ry="12" fill="#9CA3AF" stroke="#6B7280" stroke-width="2" />
+            <circle cx="50" cy="21" r="6.5" fill="#9CA3AF" stroke="#6B7280" stroke-width="2" />
+            <circle cx="50" cy="21" r="3.5" fill="#F9A8D4" />
+            <circle cx="57" cy="28" r="2.2" fill="#1F2937" />
+            <circle cx="65" cy="32" r="2.5" fill="#F472B6" />
+            <path d="M62 30 L71 28 M62 34 L71 36" stroke="#4B5563" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Oyun Bitti / Uyudu Kartı -->
+      <div id="game-over-overlay" class="game-over-overlay" hidden>
+        <div class="game-over-card">
+          <span class="game-over-icon">😴🐾</span>
+          <h2>Kedi Çok Yoruldu ve Uyudu!</h2>
+          <p id="game-over-summary">
+            Koşuşturmaca boyunca toplam <strong>0</strong> fare yakaladın.
+          </p>
+          <div class="game-over-buttons">
+            <button id="restart-game-btn" class="replay-btn" type="button">
+              Tekrar Oyna
+            </button>
+            <button id="game-over-back-btn" class="game-back-btn" type="button">
+              Kataloğa Dön
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-controls-bar">
+      <p class="controls-hint">
+        Klavyedeki <strong>Yön Tuşları (↑ ↓ ← →)</strong> veya <strong>W A S D</strong> ile kediyi hareket ettir. Yakalayamadıkça kedi yorulur!
+      </p>
+      <div class="touch-dpad" aria-label="Dokunmatik yön tuşları">
+        <button type="button" class="dpad-btn" data-dir="up" aria-label="Yukarı">↑</button>
+        <div class="dpad-middle">
+          <button type="button" class="dpad-btn" data-dir="left" aria-label="Sol">←</button>
+          <button type="button" class="dpad-btn" data-dir="down" aria-label="Aşağı">↓</button>
+          <button type="button" class="dpad-btn" data-dir="right" aria-label="Sağ">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script src="script.js"></script>
 </body>
 </html>
-```[cite: 2]
