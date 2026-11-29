@@ -206,6 +206,46 @@
       </nav>
     </header>
 
+    <!-- Siteyi Açan Kişi Bölümü -->
+    <section id="visitor-profile" class="visitor-profile" aria-label="Site Sahibi ve Ziyaretçi Bilgileri">
+      <div class="visitor-card">
+        <div class="visitor-badge-row">
+          <span class="visitor-tag">✨ Siteyi Açan Misafir</span>
+          <button id="jump-siamese-btn" class="fav-breed-chip" type="button" title="Favori türüne git">
+            🩵 Favori Tür: Siyam Kedisi
+          </button>
+        </div>
+
+        <h2 class="visitor-name">Emine Fettahoğlu</h2>
+        <p class="visitor-intro">
+          Kedili dünyaya hoş geldin! Bu köşede senin profil bilgilerin yer alıyor.
+        </p>
+
+        <dl class="visitor-details">
+          <div class="visitor-detail-item">
+            <dt>İsim</dt>
+            <dd>Emine Fettahoğlu</dd>
+          </div>
+          <div class="visitor-detail-item">
+            <dt>Yaş</dt>
+            <dd>18</dd>
+          </div>
+          <div class="visitor-detail-item">
+            <dt>Okuduğu Bölüm</dt>
+            <dd>Sosyal Hizmet</dd>
+          </div>
+          <div class="visitor-detail-item">
+            <dt>Üniversite</dt>
+            <dd>İstanbul Sabahattin Zaim Üniversitesi</dd>
+          </div>
+          <div class="visitor-detail-item visitor-detail-wide">
+            <dt>En Sevdiği Kedi Türü</dt>
+            <dd>Siyam Kedisi</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
     <section class="breeds-section" aria-label="Kedi Irkları ve Özellikleri">
       <div class="breeds-intro">
         <span class="badge">🐾 Kedi Dünyası</span>
@@ -218,6 +258,77 @@
       <div id="breeds-list" class="breeds-list"></div>
     </section>
   </main>
+
+  <!-- Sitenin Sağ Kenarındaki Etkileşimli Kedi Kafası -->
+  <div id="side-cat-widget" class="side-cat-widget" aria-label="Etkileşimli Kedi Kafası">
+    <div id="side-cat-bubble" class="side-cat-bubble" hidden>Miyav! 🐾</div>
+
+    <div id="side-paw-swipe" class="side-paw-swipe" aria-hidden="true">
+      <svg viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 22 Q45 10 74 24" fill="none" stroke="#FF7B54" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+        <path d="M14 42 Q44 30 78 44" fill="none" stroke="#FF7B54" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+        <ellipse cx="48" cy="64" rx="22" ry="17" fill="#FFB88C" stroke="#C85A32" stroke-width="2.5" />
+        <circle cx="27" cy="43" r="8.5" fill="#FFB88C" stroke="#C85A32" stroke-width="2.2" />
+        <circle cx="42" cy="34" r="9" fill="#FFB88C" stroke="#C85A32" stroke-width="2.2" />
+        <circle cx="58" cy="35" r="9" fill="#FFB88C" stroke="#C85A32" stroke-width="2.2" />
+        <circle cx="71" cy="45" r="8.5" fill="#FFB88C" stroke="#C85A32" stroke-width="2.2" />
+      </svg>
+    </div>
+
+    <button
+      id="side-cat-btn"
+      class="side-cat-btn"
+      type="button"
+      aria-label="Kedi kafasına bas. Tıklayınca miyavlar ve dil çıkarır, üst üste basınca kızar!"
+    >
+      <svg class="side-cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Kulaklar -->
+        <polygon points="22,46 28,12 52,32" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" stroke-linejoin="round" />
+        <polygon points="27,40 31,20 46,32" fill="#5C4033" />
+        <polygon points="68,32 92,12 98,46" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" stroke-linejoin="round" />
+        <polygon points="74,32 89,20 93,40" fill="#5C4033" />
+
+        <!-- Kafa -->
+        <ellipse cx="60" cy="66" rx="42" ry="37" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" />
+        <!-- Siyam tarzı yumuşak yüz maskesi -->
+        <ellipse cx="60" cy="72" rx="25" ry="20" fill="#D9B99B" opacity="0.55" />
+
+        <!-- Gözler -->
+        <g class="side-eyes">
+          <circle cx="44" cy="60" r="6.5" fill="#2563EB" />
+          <circle cx="76" cy="60" r="6.5" fill="#2563EB" />
+          <circle cx="45.8" cy="58" r="2.2" fill="#FFFFFF" />
+          <circle cx="77.8" cy="58" r="2.2" fill="#FFFFFF" />
+        </g>
+
+        <!-- Kızgın Kaşlar (ard arda basıldığında görünür) -->
+        <g class="side-angry-brows">
+          <path d="M35 48 L52 54" stroke="#5C2B29" stroke-width="4" stroke-linecap="round" />
+          <path d="M85 48 L68 54" stroke="#5C2B29" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- Burun -->
+        <polygon points="55,69 65,69 60,75" fill="#FF8FA3" stroke="#9E475A" stroke-width="1.5" stroke-linejoin="round" />
+
+        <!-- Dil (her basıldığında çıkar) -->
+        <path
+          class="side-cat-tongue"
+          d="M56 79 Q60 93 64 79 Z"
+          fill="#FF758F"
+          stroke="#C93B5B"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+
+        <!-- Ağız -->
+        <path d="M52 77 Q56 81 60 77 Q64 81 68 77" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Bıyıklar -->
+        <path d="M22 67 L38 69 M22 74 L38 73" stroke="#6E5240" stroke-width="2" stroke-linecap="round" />
+        <path d="M98 67 L82 69 M98 74 L82 73" stroke="#6E5240" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
 
   <!-- Mini Oyun Ekranı -->
   <section id="mini-game-view" class="mini-game-view" hidden aria-label="Fare Yakalama Mini Oyunu">

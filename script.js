@@ -10,6 +10,12 @@
   const mainSite = document.getElementById("main-site");
   const replayIntroBtn = document.getElementById("replay-intro-btn");
   const breedsList = document.getElementById("breeds-list");
+  const jumpSiameseBtn = document.getElementById("jump-siamese-btn");
+
+  // Sağ kenar etkileşimli kedi kafası elemanları
+  const sideCatWidget = document.getElementById("side-cat-widget");
+  const sideCatBtn = document.getElementById("side-cat-btn");
+  const sideCatBubble = document.getElementById("side-cat-bubble");
 
   // Mini oyun elemanları
   const openGameBtn = document.getElementById("open-game-btn");
@@ -377,6 +383,132 @@
     offsetY: 0,
     hoveredCat: null,
   };
+
+  // ---------------- SAĞ KENAR KEDİ KAFASI ETKİLEŞİMİ ----------------
+  const sideCatState = {
+    clickTimestamps: [],
+    lickTimer: null,
+    angryTimer: null,
+    swipeTimer: null,
+    bubbleTimer: null,
+    audioCtx: null,
+  };
+
+  function playMeowSound(isAngry = false) {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!sideCatState.audioCtx) {
+        sideCatState.audioCtx = new AudioContextClass();
+      }
+      const ctx = sideCatState.audioCtx;
+      if (ctx.state === "suspended") {
+        ctx.resume();
+      }
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      osc.type = isAngry ? "sawtooth" : "triangle";
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(isAngry ? 680 : 920, now);
+      filter.Q.setValueAtTime(2.2, now);
+
+      if (isAngry) {
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(460, now + 0.28);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      } else {
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+        osc.frequency.exponentialRampToValueAtTime(560, now + 0.34);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.12, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.37);
+      }
+    } catch {
+      // Ses izni veya tarayıcı kısıtlaması durumunda sessizce geç
+    }
+  }
+
+  function showSideBubble(text, angry = false) {
+    if (!sideCatBubble) return;
+    if (sideCatState.bubbleTimer) clearTimeout(sideCatState.bubbleTimer);
+    sideCatBubble.textContent = text;
+    sideCatBubble.classList.toggle("is-angry", angry);
+    sideCatBubble.hidden = false;
+    sideCatState.bubbleTimer = setTimeout(() => {
+      if (sideCatBubble) sideCatBubble.hidden = true;
+    }, 1500);
+  }
+
+  function onSideCatClick() {
+    if (!sideCatWidget) return;
+    const now = Date.now();
+    sideCatState.clickTimestamps = sideCatState.clickTimestamps.filter((t) => now - t < 1300);
+    sideCatState.clickTimestamps.push(now);
+
+    // Her basışta dil çıkar ve miyavla
+    sideCatWidget.classList.add("is-licking");
+    if (sideCatState.lickTimer) clearTimeout(sideCatState.lickTimer);
+    sideCatState.lickTimer = setTimeout(() => {
+      sideCatWidget.classList.remove("is-licking");
+    }, 520);
+
+    // Ard arda 3 veya daha fazla basıldığında kız, kaş çat ve pati at
+    if (sideCatState.clickTimestamps.length >= 3) {
+      sideCatState.clickTimestamps = [];
+      sideCatWidget.classList.add("is-angry");
+      sideCatWidget.classList.remove("is-swiping");
+      void sideCatWidget.offsetWidth;
+      sideCatWidget.classList.add("is-swiping");
+
+      playMeowSound(true);
+      showSideBubble("Hımm! Pati geliyor! 😾", true);
+
+      if (sideCatState.angryTimer) clearTimeout(sideCatState.angryTimer);
+      sideCatState.angryTimer = setTimeout(() => {
+        sideCatWidget.classList.remove("is-angry");
+      }, 1250);
+
+      if (sideCatState.swipeTimer) clearTimeout(sideCatState.swipeTimer);
+      sideCatState.swipeTimer = setTimeout(() => {
+        sideCatWidget.classList.remove("is-swiping");
+      }, 650);
+    } else {
+      playMeowSound(false);
+      showSideBubble("Miyav! 👅🐾", false);
+    }
+  }
+
+  if (sideCatBtn) {
+    sideCatBtn.addEventListener("click", onSideCatClick);
+  }
+
+  if (jumpSiameseBtn) {
+    jumpSiameseBtn.addEventListener("click", () => {
+      const siameseEl = document.getElementById("breed-siyam-kedisi");
+      if (siameseEl) {
+        siameseEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      playMeowSound(false);
+    });
+  }
 
   function getIntroCatConfig(breed) {
     return {
@@ -1012,7 +1144,6 @@
       playerCatEl.classList.remove("is-sleeping", "is-tired", "is-running");
     }
 
-    // 1. seviyede katalogdaki ilk türle (Van Kedisi) başla
     applyBreedToPlayerCat(1, false);
     updateEnergyUI();
 
@@ -1152,7 +1283,6 @@
       gameState.level += 1;
       if (catchCounterEl) catchCounterEl.textContent = String(gameState.score);
 
-      // Yeni seviyeye denk gelen katalog kedi türüne dönüş
       applyBreedToPlayerCat(gameState.level, true);
 
       gameState.energy = Math.min(100, gameState.energy + 28);
@@ -1264,6 +1394,7 @@
     for (const item of BREED_CATALOG) {
       const card = document.createElement("article");
       card.className = "breed-card";
+      card.id = `breed-${item.id}`;
 
       const illustration = document.createElement("div");
       illustration.className = "breed-illustration";
