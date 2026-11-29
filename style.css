@@ -1,0 +1,875 @@
+:root {
+  --bg-top: #fff9f0;
+  --bg-mid: #ffe8cf;
+  --meadow-light: #c8e6a0;
+  --meadow-dark: #a6d178;
+  --card-bg: rgba(255, 255, 255, 0.84);
+  --card-border: rgba(255, 166, 110, 0.45);
+  --text-main: #3d2c2e;
+  --text-muted: #6f5658;
+  --accent: #ff7b54;
+  --accent-dark: #d95634;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-top);
+  overflow-x: hidden;
+}
+
+/* ---------------- GİRİŞ SAHNESİ ---------------- */
+.intro-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(180deg, #dff3ff 0%, var(--bg-top) 48%, var(--bg-mid) 100%);
+  overflow: hidden;
+  transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+}
+
+.intro-gate.is-opening {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Arka plan gökyüzü ve çimenler */
+.sky-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sun {
+  position: absolute;
+  top: 42px;
+  right: 9%;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff5a8, #ffd166);
+  box-shadow: 0 0 45px rgba(255, 209, 102, 0.7);
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  filter: drop-shadow(0 6px 12px rgba(130, 175, 210, 0.14));
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  top: 11%;
+  left: 8%;
+  width: 120px;
+  height: 38px;
+  animation: cloudDrift 34s linear infinite;
+}
+.cloud-1::before {
+  width: 52px;
+  height: 52px;
+  top: -24px;
+  left: 18px;
+}
+.cloud-1::after {
+  width: 40px;
+  height: 40px;
+  top: -16px;
+  right: 20px;
+}
+
+.cloud-2 {
+  top: 19%;
+  left: 52%;
+  width: 145px;
+  height: 44px;
+  opacity: 0.85;
+  animation: cloudDrift 46s linear infinite reverse;
+}
+.cloud-2::before {
+  width: 60px;
+  height: 60px;
+  top: -28px;
+  left: 24px;
+}
+.cloud-2::after {
+  width: 46px;
+  height: 46px;
+  top: -18px;
+  right: 22px;
+}
+
+.cloud-3 {
+  top: 8%;
+  left: 72%;
+  width: 96px;
+  height: 30px;
+  opacity: 0.75;
+  animation: cloudDrift 28s linear infinite;
+}
+.cloud-3::before {
+  width: 40px;
+  height: 40px;
+  top: -18px;
+  left: 14px;
+}
+.cloud-3::after {
+  width: 32px;
+  height: 32px;
+  top: -12px;
+  right: 16px;
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-25px);
+  }
+  50% {
+    transform: translateX(35px);
+  }
+  100% {
+    transform: translateX(-25px);
+  }
+}
+
+.hills {
+  position: absolute;
+  bottom: 24%;
+  left: -10%;
+  width: 120%;
+  height: 170px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, #dcf0bc 0%, #c8e6a0 100%);
+}
+
+.meadow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32%;
+  background: linear-gradient(180deg, var(--meadow-light) 0%, var(--meadow-dark) 100%);
+}
+
+/* ---------------- KOŞAN KEDİLER SAHNESİ ---------------- */
+.cats-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cat-runner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 140px;
+  height: 105px;
+  pointer-events: none;
+  will-change: transform;
+  transition: filter 0.18s ease;
+}
+
+.cat-runner.is-targeted {
+  filter: drop-shadow(0 0 14px rgba(255, 123, 84, 0.9)) brightness(1.06);
+}
+
+.cat-flip {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+}
+
+.cat-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Koşma animasyonları */
+.cat-runner.is-running .cat-body-group {
+  animation: catBounce 0.36s ease-in-out infinite alternate;
+  transform-origin: 70px 60px;
+}
+
+.cat-runner.is-running .cat-tail {
+  animation: tailWave 0.45s ease-in-out infinite alternate;
+  transform-origin: 30px 54px;
+}
+
+.cat-runner.is-running .leg-front-a {
+  animation: legRunA 0.36s ease-in-out infinite alternate;
+  transform-origin: 90px 68px;
+}
+
+.cat-runner.is-running .leg-front-b {
+  animation: legRunB 0.36s ease-in-out infinite alternate;
+  transform-origin: 83px 68px;
+}
+
+.cat-runner.is-running .leg-back-a {
+  animation: legRunB 0.36s ease-in-out infinite alternate;
+  transform-origin: 43px 68px;
+}
+
+.cat-runner.is-running .leg-back-b {
+  animation: legRunA 0.36s ease-in-out infinite alternate;
+  transform-origin: 36px 68px;
+}
+
+/* Beslenen kedi durumu */
+.cat-runner.is-fed .cat-body-group {
+  animation: catHappyJump 0.45s ease-in-out 2;
+  transform-origin: 70px 60px;
+}
+
+.cat-runner.is-fed .cat-tail {
+  animation: tailHappy 0.3s ease-in-out infinite alternate;
+  transform-origin: 30px 54px;
+}
+
+@keyframes catBounce {
+  from {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes catHappyJump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes tailWave {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes tailHappy {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes legRunA {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes legRunB {
+  from {
+    transform: rotate(26deg);
+  }
+  to {
+    transform: rotate(-28deg);
+  }
+}
+
+/* Mutluluk balonu ve kalpler */
+.cat-speech {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: var(--accent-dark);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid #ffbe9d;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(61, 44, 46, 0.14);
+  animation: popIn 0.3s ease forwards;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+.heart-particle {
+  position: fixed;
+  z-index: 40;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: floatHeart 1.1s ease-out forwards;
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-65px) scale(1.25);
+  }
+}
+
+/* ---------------- KARŞILAMA KARTI VE MAMA ---------------- */
+.welcome-card {
+  position: relative;
+  z-index: 10;
+  max-width: 500px;
+  width: 100%;
+  padding: 34px 28px 28px;
+  text-align: center;
+  border: 2px solid var(--card-border);
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(135, 84, 52, 0.16);
+}
+
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.greeting-title {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.3rem);
+  font-weight: 700;
+  color: var(--accent-dark);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.welcome-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.food-dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 126px;
+  margin-bottom: 14px;
+}
+
+.food-slot {
+  width: 132px;
+  height: 112px;
+  border-radius: 22px;
+  border: 2px dashed rgba(217, 86, 52, 0.35);
+  background: rgba(255, 245, 235, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(111, 86, 88, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.food-dock.is-dragging .slot-hint {
+  opacity: 1;
+}
+
+.cat-food {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 14px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 20px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  animation: foodPulse 2.4s ease-in-out infinite;
+}
+
+.cat-food:hover {
+  transform: scale(1.06);
+}
+
+.cat-food.is-dragging {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+  cursor: grabbing;
+  animation: none;
+  transform: scale(1.1) rotate(-4deg);
+  filter: drop-shadow(0 14px 20px rgba(90, 50, 20, 0.28));
+}
+
+.cat-food.is-consumed {
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@keyframes foodPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.food-svg {
+  width: 96px;
+  height: 76px;
+  pointer-events: none;
+}
+
+.food-label {
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: #fff4ea;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #ffd2b8;
+  pointer-events: none;
+}
+
+.status-hint {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+/* ---------------- BULUT AÇILIŞ PERDESİ ---------------- */
+.cloud-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.75s ease, visibility 0.75s ease;
+}
+
+.cloud-curtain.is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.cloud-mist {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 252, 248, 0.82) 0%, rgba(235, 245, 255, 0.72) 100%);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 1;
+  transition: opacity 1.7s ease;
+}
+
+.cloud-curtain.is-parting .cloud-mist {
+  opacity: 0;
+}
+
+.cloud-wing {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  width: 66vw;
+  min-width: 440px;
+  will-change: transform, opacity;
+}
+
+.cloud-layer-back {
+  filter: blur(10px) drop-shadow(0 0 28px rgba(255, 255, 255, 0.9));
+  transition: transform 2.55s cubic-bezier(0.42, 0, 0.22, 1), opacity 2.3s ease;
+}
+
+.cloud-layer-front {
+  filter: blur(1.5px) drop-shadow(0 16px 32px rgba(170, 195, 220, 0.35));
+  transition: transform 2.15s cubic-bezier(0.42, 0, 0.22, 1), opacity 2s ease;
+}
+
+.cloud-bank-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloud-wing-left {
+  left: -8vw;
+  transform: translate3d(-18%, 0, 0);
+}
+
+.cloud-wing-right {
+  right: -8vw;
+  transform: translate3d(18%, 0, 0);
+}
+
+.cloud-curtain.is-visible .cloud-wing-left {
+  transform: translate3d(0, 0, 0);
+}
+
+.cloud-curtain.is-visible .cloud-wing-right {
+  transform: translate3d(0, 0, 0);
+}
+
+.cloud-curtain.is-parting .cloud-wing-left.cloud-layer-front {
+  transform: translate3d(-112%, -3%, 0) scale(1.06);
+  opacity: 0;
+}
+
+.cloud-curtain.is-parting .cloud-wing-right.cloud-layer-front {
+  transform: translate3d(112%, 3%, 0) scale(1.06);
+  opacity: 0;
+}
+
+.cloud-curtain.is-parting .cloud-wing-left.cloud-layer-back {
+  transform: translate3d(-105%, 2%, 0) scale(1.08);
+  opacity: 0;
+}
+
+.cloud-curtain.is-parting .cloud-wing-right.cloud-layer-back {
+  transform: translate3d(105%, -2%, 0) scale(1.08);
+  opacity: 0;
+}
+
+.transition-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -44%) scale(0.94);
+  z-index: 4;
+  max-width: min(560px, 88vw);
+  padding: 28px 36px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(255, 178, 128, 0.4);
+  border-radius: 999px;
+  box-shadow: 0 0 60px 18px rgba(255, 255, 255, 0.92), 0 18px 40px rgba(135, 84, 52, 0.14);
+  opacity: 0;
+  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cloud-curtain.is-visible .transition-message {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cloud-curtain.is-parting .transition-message {
+  opacity: 0;
+  transform: translate(-50%, -56%) scale(1.05);
+  transition: opacity 0.85s ease, transform 1s ease;
+}
+
+.transition-paw {
+  display: inline-block;
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.transition-text {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: clamp(1.35rem, 3.3vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--accent-dark);
+}
+
+/* ---------------- AÇILAN ANA SİTE ---------------- */
+.main-site {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fffaf4 0%, #fff1e2 100%);
+  padding: 24px 20px 60px;
+  animation: siteFadeIn 0.7s ease forwards;
+}
+
+@keyframes siteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-header {
+  max-width: 960px;
+  margin: 0 auto 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 166, 110, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(135, 84, 52, 0.08);
+}
+
+.site-brand {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.replay-btn {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.replay-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.breeds-section {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.breeds-intro {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+.breeds-intro h1 {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.breeds-intro p {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.breeds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.breed-card {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 28px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(255, 166, 110, 0.35);
+  border-radius: 26px;
+  box-shadow: 0 14px 36px rgba(135, 84, 52, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.breed-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 123, 84, 0.55);
+  box-shadow: 0 18px 42px rgba(135, 84, 52, 0.13);
+}
+
+.breed-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 210px;
+  height: 165px;
+  padding: 14px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 42%, #fffdf9 0%, #fff1e2 100%);
+  border: 1.5px solid rgba(255, 178, 128, 0.35);
+}
+
+.breed-illustration .cat-svg {
+  width: 168px;
+  height: 126px;
+}
+
+.breed-illustration .cat-tail {
+  animation: tailWave 1.4s ease-in-out infinite alternate;
+  transform-origin: 30px 54px;
+}
+
+.breed-card:hover .breed-illustration .cat-body-group {
+  animation: catBounce 0.45s ease-in-out infinite alternate;
+  transform-origin: 70px 60px;
+}
+
+.breed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breed-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.breed-title-row h2 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.breed-origin {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: #fff0e4;
+  border: 1px solid #ffd4b8;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.breed-desc {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.breed-traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  list-style: none;
+  margin-top: 2px;
+}
+
+.breed-trait {
+  background: #fff9f3;
+  border: 1px solid rgba(255, 178, 128, 0.35);
+  border-radius: 14px;
+  padding: 9px 13px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.breed-trait strong {
+  color: var(--accent-dark);
+}
+
+.badge {
+  display: inline-block;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: #fff0e4;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 700px) {
+  .breed-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 18px;
+  }
+
+  .breed-illustration {
+    width: 100%;
+    height: 155px;
+  }
+
+  .breed-traits {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome-card {
+    padding: 26px 20px 22px;
+  }
+
+  .cat-runner {
+    width: 112px;
+    height: 84px;
+  }
+}

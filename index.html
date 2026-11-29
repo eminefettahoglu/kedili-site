@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merhaba :) — Kedili Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Giriş / Kedi Besleme Kapısı -->
+  <section id="intro-gate" class="intro-gate" aria-label="Hoş geldiniz ekranı">
+    <!-- Arka plan dekoratif bulutlar ve zemin -->
+    <div class="sky-decor" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <div class="hills"></div>
+      <div class="meadow"></div>
+    </div>
+
+    <!-- Koşan kedilerin sahnesi -->
+    <div id="cats-stage" class="cats-stage" aria-hidden="true"></div>
+
+    <!-- Ortadaki karşılama ve kedi maması alanı -->
+    <div class="welcome-card">
+      <h1 class="greeting-title">Merhaba :)</h1>
+      <p class="welcome-subtitle">
+        Hoş geldiniz! Siteye girmek için aşağıdaki kedi mamasını koşan kedilerden birine götürüp besleyin.
+      </p>
+
+      <div class="food-dock">
+        <div id="food-slot" class="food-slot" aria-hidden="true">
+          <span class="slot-hint">Mama burada</span>
+        </div>
+
+        <button
+          id="cat-food"
+          class="cat-food"
+          type="button"
+          aria-label="Kedi maması. Sürükleyip koşan bir kedinin üzerine götürün."
+        >
+          <svg class="food-svg" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gölge -->
+            <ellipse cx="60" cy="84" rx="44" ry="8" fill="rgba(90, 55, 30, 0.16)" />
+            <!-- Mama taneleri yığını -->
+            <circle cx="42" cy="40" r="9" fill="#9A5B2C" />
+            <circle cx="56" cy="34" r="10" fill="#B26D38" />
+            <circle cx="72" cy="39" r="9" fill="#8C4E22" />
+            <circle cx="49" cy="46" r="8.5" fill="#C47D44" />
+            <circle cx="64" cy="45" r="9" fill="#9A5B2C" />
+            <circle cx="78" cy="46" r="8" fill="#B26D38" />
+            <circle cx="35" cy="47" r="7.5" fill="#8C4E22" />
+            <!-- Minik balık kraker detayı -->
+            <ellipse cx="59" cy="30" rx="7" ry="4" fill="#E39D5C" />
+            <polygon points="65,30 71,26 71,34" fill="#E39D5C" />
+            <!-- Mama kabı gövdesi -->
+            <path d="M18 48 L102 48 L92 80 Q60 88 28 80 Z" fill="#FF7B54" stroke="#C84B31" stroke-width="3" />
+            <!-- Kap ağız kenarı -->
+            <ellipse cx="60" cy="48" rx="42" ry="8" fill="none" stroke="#FF9B71" stroke-width="4" />
+            <!-- Kap üzerindeki pati ikonu -->
+            <circle cx="60" cy="67" r="5" fill="#FFF3E6" />
+            <circle cx="52" cy="60" r="2.6" fill="#FFF3E6" />
+            <circle cx="57" cy="57" r="2.6" fill="#FFF3E6" />
+            <circle cx="63" cy="57" r="2.6" fill="#FFF3E6" />
+            <circle cx="68" cy="60" r="2.6" fill="#FFF3E6" />
+          </svg>
+          <span class="food-label">Kedi Maması</span>
+        </button>
+      </div>
+
+      <p id="status-hint" class="status-hint">
+        Mamayı tutup bir kedinin üstüne sürükleyin ve bırakın 🐾
+      </p>
+    </div>
+  </section>
+
+  <!-- Besleme sonrası bulutların iki yana açıldığı geçiş perdesi -->
+  <div id="cloud-curtain" class="cloud-curtain" aria-hidden="true">
+    <div class="cloud-mist"></div>
+
+    <!-- Arka sisli bulut katmanı (paralaks) -->
+    <div class="cloud-wing cloud-wing-left cloud-layer-back">
+      <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cloudBackGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#edf6ff" stop-opacity="0.88" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M-40,-30 L520,-30 C610,15 625,110 565,165 C655,205 660,335 580,390 C665,450 655,585 570,635 C630,700 595,805 495,830 L-40,830 Z"
+          fill="url(#cloudBackGradL)"
+        />
+      </svg>
+    </div>
+
+    <div class="cloud-wing cloud-wing-right cloud-layer-back">
+      <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cloudBackGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#edf6ff" stop-opacity="0.88" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M740,-30 L180,-30 C90,15 75,110 135,165 C45,205 40,335 120,390 C35,450 45,585 130,635 C70,700 105,805 205,830 L740,830 Z"
+          fill="url(#cloudBackGradR)"
+        />
+      </svg>
+    </div>
+
+    <!-- Ön kabarık bulut katmanı -->
+    <div class="cloud-wing cloud-wing-left cloud-layer-front">
+      <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cloudFrontGradL" x1="0%" y1="0%" x2="100%" y2="85%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="72%" stop-color="#fffaf5" />
+            <stop offset="100%" stop-color="#f7efe8" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M-50,-40 L485,-40 C555,5 565,85 505,130 C590,145 635,220 585,295 C655,335 660,445 585,495 C645,545 635,650 555,690 C605,745 570,815 470,840 L-50,840 Z"
+          fill="url(#cloudFrontGradL)"
+        />
+        <circle cx="470" cy="115" r="95" fill="#ffffff" opacity="0.72" />
+        <circle cx="520" cy="300" r="115" fill="#ffffff" opacity="0.65" />
+        <circle cx="495" cy="510" r="110" fill="#ffffff" opacity="0.68" />
+        <circle cx="445" cy="700" r="98" fill="#ffffff" opacity="0.72" />
+      </svg>
+    </div>
+
+    <div class="cloud-wing cloud-wing-right cloud-layer-front">
+      <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cloudFrontGradR" x1="100%" y1="0%" x2="0%" y2="85%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="72%" stop-color="#fffaf5" />
+            <stop offset="100%" stop-color="#f7efe8" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M750,-40 L215,-40 C145,5 135,85 195,130 C110,145 65,220 115,295 C45,335 40,445 115,495 C55,545 65,650 145,690 C95,745 130,815 230,840 L750,840 Z"
+          fill="url(#cloudFrontGradR)"
+        />
+        <circle cx="230" cy="115" r="95" fill="#ffffff" opacity="0.72" />
+        <circle cx="180" cy="300" r="115" fill="#ffffff" opacity="0.65" />
+        <circle cx="205" cy="510" r="110" fill="#ffffff" opacity="0.68" />
+        <circle cx="255" cy="700" r="98" fill="#ffffff" opacity="0.72" />
+      </svg>
+    </div>
+
+    <div class="transition-message">
+      <span class="transition-paw">🐾</span>
+      <p class="transition-text">Hoş geldin! Karnı doyan kedi kapıyı açtı.</p>
+    </div>
+  </div>
+
+  <!-- Besleme sonrası açılan ana site alanı -->
+  <main id="main-site" class="main-site" hidden>
+    <header class="site-header">
+      <div class="site-brand">🐾 Kedili Site</div>
+      <button id="replay-intro-btn" class="replay-btn" type="button">
+        Girişi Tekrar İzle
+      </button>
+    </header>
+
+    <section class="breeds-section" aria-label="Kedi Irkları ve Özellikleri">
+      <div class="breeds-intro">
+        <span class="badge">🐾 Kedi Dünyası</span>
+        <h1>Kedi Irkları ve Özellikleri</h1>
+        <p>
+          Farklı kedi ırklarının karakteristik çizimlerini, tüy yapılarını ve huy özelliklerini aşağıda sırayla inceleyebilirsin.
+        </p>
+      </div>
+
+      <div id="breeds-list" class="breeds-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
