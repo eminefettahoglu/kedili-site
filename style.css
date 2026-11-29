@@ -978,7 +978,7 @@ body {
   margin-bottom: 12px;
 }
 
-/* ---------------- MİNİ OYUN EKRANI ---------------- */
+/* ---------------- MİNİ OYUN EKRANI, GÖKYÜZÜ VE ÇİM DEKORLARI ---------------- */
 .mini-game-view {
   position: fixed;
   inset: 0;
@@ -987,7 +987,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   padding: 18px 20px 20px;
-  background: linear-gradient(180deg, #e5f6ff 0%, #f5fbef 46%, #d9efc2 100%);
+  background: linear-gradient(180deg, #bde8ff 0%, #e4f7ff 38%, #d6efc7 78%, #b9de9b 100%);
   overflow: hidden;
 }
 
@@ -995,7 +995,115 @@ body {
   display: none;
 }
 
+.game-sky-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.game-sun {
+  position: absolute;
+  top: 26px;
+  right: 7%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff9b8 0%, #ffd166 75%, #f4a261 100%);
+  box-shadow: 0 0 42px rgba(255, 209, 102, 0.78);
+}
+
+.game-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  filter: drop-shadow(0 6px 12px rgba(105, 165, 210, 0.16));
+}
+
+.game-cloud::before,
+.game-cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.game-cloud-1 {
+  top: 7%;
+  left: 10%;
+  width: 118px;
+  height: 36px;
+  animation: cloudDrift 32s linear infinite;
+}
+.game-cloud-1::before {
+  width: 50px;
+  height: 50px;
+  top: -22px;
+  left: 16px;
+}
+.game-cloud-1::after {
+  width: 38px;
+  height: 38px;
+  top: -15px;
+  right: 18px;
+}
+
+.game-cloud-2 {
+  top: 12%;
+  left: 48%;
+  width: 138px;
+  height: 40px;
+  opacity: 0.85;
+  animation: cloudDrift 42s linear infinite reverse;
+}
+.game-cloud-2::before {
+  width: 56px;
+  height: 56px;
+  top: -25px;
+  left: 22px;
+}
+.game-cloud-2::after {
+  width: 42px;
+  height: 42px;
+  top: -17px;
+  right: 20px;
+}
+
+.game-cloud-3 {
+  top: 6%;
+  left: 74%;
+  width: 92px;
+  height: 28px;
+  opacity: 0.8;
+  animation: cloudDrift 26s linear infinite;
+}
+.game-cloud-3::before {
+  width: 38px;
+  height: 38px;
+  top: -17px;
+  left: 14px;
+}
+.game-cloud-3::after {
+  width: 30px;
+  height: 30px;
+  top: -12px;
+  right: 15px;
+}
+
+.game-horizon-hills {
+  position: absolute;
+  bottom: 0;
+  left: -8%;
+  width: 116%;
+  height: 44%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(164, 212, 126, 0.55) 0%, rgba(132, 189, 96, 0.72) 100%);
+}
+
 .game-hud {
+  position: relative;
+  z-index: 2;
   max-width: 1040px;
   width: 100%;
   margin: 0 auto 14px;
@@ -1005,10 +1113,10 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 18px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid rgba(42, 157, 143, 0.3);
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(42, 157, 143, 0.34);
   border-radius: 20px;
-  box-shadow: 0 10px 26px rgba(45, 75, 65, 0.1);
+  box-shadow: 0 10px 26px rgba(45, 75, 65, 0.12);
 }
 
 .game-back-btn {
@@ -1108,14 +1216,18 @@ body {
 
 .game-arena {
   position: relative;
+  z-index: 2;
   flex: 1;
   max-width: 1040px;
   width: 100%;
   margin: 0 auto;
   border-radius: 28px;
-  background: radial-gradient(circle at 50% 35%, #f7fce9 0%, #dff0c4 68%, #cde6a8 100%);
-  border: 3px solid rgba(114, 166, 86, 0.45);
-  box-shadow: inset 0 6px 24px rgba(95, 140, 65, 0.14), 0 16px 36px rgba(65, 95, 50, 0.12);
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 252, 214, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 78% 76%, rgba(124, 184, 86, 0.32) 0%, transparent 50%),
+    linear-gradient(180deg, #e7f6ce 0%, #cde8a4 52%, #b5da86 100%);
+  border: 3px solid rgba(98, 152, 72, 0.55);
+  box-shadow: inset 0 6px 26px rgba(82, 132, 56, 0.18), 0 16px 36px rgba(55, 88, 42, 0.16);
   overflow: hidden;
 }
 
@@ -1124,10 +1236,78 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.55) 0 18px, transparent 19px),
-    radial-gradient(circle at 80% 72%, rgba(255, 255, 255, 0.45) 0 22px, transparent 23px),
-    radial-gradient(circle at 65% 22%, rgba(145, 195, 105, 0.25) 0 26px, transparent 27px);
+    radial-gradient(circle at 16% 24%, rgba(255, 255, 255, 0.42) 0 22px, transparent 23px),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.36) 0 26px, transparent 27px),
+    radial-gradient(circle at 52% 48%, rgba(132, 188, 92, 0.22) 0 38px, transparent 39px);
 }
+
+/* Çim tutamları */
+.grass-tuft {
+  position: absolute;
+  width: 26px;
+  height: 16px;
+  animation: grassSway 2.8s ease-in-out infinite alternate;
+}
+
+.grass-tuft::before,
+.grass-tuft::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 15px;
+  border-radius: 8px 8px 0 0;
+  background: #77b552;
+}
+
+.grass-tuft::before {
+  left: 4px;
+  transform: rotate(-16deg);
+}
+
+.grass-tuft::after {
+  right: 4px;
+  background: #65a342;
+  transform: rotate(16deg);
+}
+
+.tuft-1 { top: 16%; left: 12%; }
+.tuft-2 { top: 28%; right: 16%; animation-delay: 0.4s; }
+.tuft-3 { top: 64%; left: 22%; animation-delay: 0.8s; }
+.tuft-4 { bottom: 18%; right: 24%; animation-delay: 1.1s; }
+.tuft-5 { top: 48%; left: 48%; animation-delay: 0.6s; }
+.tuft-6 { bottom: 14%; left: 10%; animation-delay: 1.4s; }
+
+@keyframes grassSway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* Kır çiçekleri ve doğa öğeleri */
+.meadow-flower {
+  position: absolute;
+  font-size: 1.15rem;
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 3px rgba(60, 90, 40, 0.16));
+}
+
+.flower-1 { top: 14%; left: 28%; }
+.flower-2 { top: 22%; right: 28%; }
+.flower-3 { bottom: 20%; left: 36%; }
+.flower-4 { top: 56%; right: 14%; }
+.flower-5 { bottom: 15%; right: 42%; font-size: 1.05rem; }
+.flower-6 { top: 42%; left: 9%; font-size: 1.05rem; }
+
+/* Küçük çakıl taşları */
+.meadow-pebble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(140, 152, 134, 0.42);
+}
+
+.pebble-1 { top: 34%; left: 18%; width: 12px; height: 8px; }
+.pebble-2 { bottom: 26%; right: 18%; width: 15px; height: 9px; }
+.pebble-3 { top: 72%; left: 56%; width: 10px; height: 7px; }
 
 .player-cat {
   position: absolute;
@@ -1298,6 +1478,8 @@ body {
 }
 
 .game-controls-bar {
+  position: relative;
+  z-index: 2;
   max-width: 1040px;
   width: 100%;
   margin: 12px auto 0;
@@ -1310,7 +1492,10 @@ body {
 .controls-hint {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #2f5449;
+  color: #25483c;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 6px 14px;
+  border-radius: 999px;
 }
 
 .touch-dpad {

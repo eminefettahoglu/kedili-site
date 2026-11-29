@@ -221,6 +221,15 @@
 
   <!-- Mini Oyun Ekranı -->
   <section id="mini-game-view" class="mini-game-view" hidden aria-label="Fare Yakalama Mini Oyunu">
+    <!-- Mini Oyun Gökyüzü ve Arka Plan Dekoru -->
+    <div class="game-sky-bg" aria-hidden="true">
+      <div class="game-sun"></div>
+      <div class="game-cloud game-cloud-1"></div>
+      <div class="game-cloud game-cloud-2"></div>
+      <div class="game-cloud game-cloud-3"></div>
+      <div class="game-horizon-hills"></div>
+    </div>
+
     <div class="game-hud">
       <button id="back-to-catalog-btn" class="game-back-btn" type="button">
         ← Kataloğa Dön
@@ -241,7 +250,26 @@
     </div>
 
     <div id="game-arena" class="game-arena">
-      <div class="arena-decor" aria-hidden="true"></div>
+      <!-- Çim, Çiçek ve Doğa Öğeleri -->
+      <div class="arena-decor" aria-hidden="true">
+        <div class="grass-tuft tuft-1"></div>
+        <div class="grass-tuft tuft-2"></div>
+        <div class="grass-tuft tuft-3"></div>
+        <div class="grass-tuft tuft-4"></div>
+        <div class="grass-tuft tuft-5"></div>
+        <div class="grass-tuft tuft-6"></div>
+
+        <span class="meadow-flower flower-1">🌼</span>
+        <span class="meadow-flower flower-2">🌸</span>
+        <span class="meadow-flower flower-3">🌼</span>
+        <span class="meadow-flower flower-4">🌺</span>
+        <span class="meadow-flower flower-5">🍄</span>
+        <span class="meadow-flower flower-6">🍀</span>
+
+        <div class="meadow-pebble pebble-1"></div>
+        <div class="meadow-pebble pebble-2"></div>
+        <div class="meadow-pebble pebble-3"></div>
+      </div>
 
       <!-- Oyuncu Kedisi -->
       <div id="player-cat" class="player-cat" aria-label="Oyuncu kedisi">
