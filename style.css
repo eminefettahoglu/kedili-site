@@ -644,12 +644,110 @@ body {
   color: var(--accent-dark);
 }
 
-/* ---------------- AÇILAN ANA SİTE ---------------- */
+/* ---------------- AÇILAN ANA SİTE VE KATALOG ARKA PLAN ŞEKİLLERİ ---------------- */
 .main-site {
+  position: relative;
   min-height: 100vh;
-  background: linear-gradient(180deg, #fffaf4 0%, #fff1e2 100%);
+  background: linear-gradient(180deg, #ffefd9 0%, #ffe1be 46%, #ffd3a3 100%);
   padding: 24px 20px 60px;
+  overflow: hidden;
   animation: siteFadeIn 0.7s ease forwards;
+}
+
+.catalog-bg-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-wave-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 48% 52% 60% 40% / 45% 55% 45% 55%;
+}
+
+.bg-blob-1 {
+  top: 120px;
+  left: -130px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle at 35% 35%, rgba(236, 132, 68, 0.26), rgba(217, 102, 46, 0.14));
+}
+
+.bg-blob-2 {
+  top: 680px;
+  right: -150px;
+  width: 520px;
+  height: 520px;
+  border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
+  background: radial-gradient(circle at 60% 40%, rgba(228, 118, 56, 0.24), rgba(204, 92, 38, 0.12));
+}
+
+.bg-blob-3 {
+  bottom: 140px;
+  left: -110px;
+  width: 480px;
+  height: 460px;
+  border-radius: 44% 56% 50% 50% / 56% 44% 56% 44%;
+  background: radial-gradient(circle at 45% 45%, rgba(232, 126, 62, 0.25), rgba(210, 96, 40, 0.12));
+}
+
+.bg-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 18px solid rgba(224, 114, 52, 0.14);
+}
+
+.bg-ring-1 {
+  top: 390px;
+  right: 8%;
+  width: 190px;
+  height: 190px;
+}
+
+.bg-ring-2 {
+  top: 1320px;
+  left: 6%;
+  width: 240px;
+  height: 240px;
+}
+
+.bg-paw-stamp {
+  position: absolute;
+  color: rgba(214, 102, 44, 0.16);
+}
+
+.bg-paw-1 {
+  top: 230px;
+  right: 11%;
+  width: 115px;
+  height: 115px;
+  transform: rotate(18deg);
+}
+
+.bg-paw-2 {
+  top: 1020px;
+  left: 7%;
+  width: 130px;
+  height: 130px;
+  transform: rotate(-22deg);
+}
+
+.bg-paw-3 {
+  bottom: 240px;
+  right: 9%;
+  width: 140px;
+  height: 140px;
+  transform: rotate(14deg);
 }
 
 @keyframes siteFadeIn {
@@ -664,6 +762,8 @@ body {
 }
 
 .site-header {
+  position: relative;
+  z-index: 1;
   max-width: 960px;
   margin: 0 auto 48px;
   display: flex;
@@ -672,10 +772,10 @@ body {
   justify-content: space-between;
   gap: 14px;
   padding: 14px 22px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(255, 166, 110, 0.35);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 166, 110, 0.45);
   border-radius: 18px;
-  box-shadow: 0 8px 24px rgba(135, 84, 52, 0.08);
+  box-shadow: 0 8px 24px rgba(135, 84, 52, 0.1);
 }
 
 .site-brand {
@@ -730,6 +830,8 @@ body {
 }
 
 .breeds-section {
+  position: relative;
+  z-index: 1;
   max-width: 960px;
   margin: 0 auto;
 }
@@ -765,17 +867,17 @@ body {
   align-items: center;
   gap: 28px;
   padding: 24px 28px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid rgba(255, 166, 110, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid rgba(255, 166, 110, 0.42);
   border-radius: 26px;
-  box-shadow: 0 14px 36px rgba(135, 84, 52, 0.08);
+  box-shadow: 0 14px 36px rgba(135, 84, 52, 0.1);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .breed-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 123, 84, 0.55);
-  box-shadow: 0 18px 42px rgba(135, 84, 52, 0.13);
+  border-color: rgba(255, 123, 84, 0.65);
+  box-shadow: 0 18px 42px rgba(135, 84, 52, 0.15);
 }
 
 .breed-illustration {
@@ -869,7 +971,8 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--accent-dark);
-  background: #fff0e4;
+  background: #fff4ea;
+  border: 1px solid #ffd4b8;
   padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 12px;
@@ -930,7 +1033,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  min-width: 190px;
+  min-width: 180px;
 }
 
 .energy-label {
@@ -966,18 +1069,40 @@ body {
 }
 
 .score-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   font-family: "Fredoka", sans-serif;
-  font-size: 1.08rem;
+  font-size: 0.96rem;
   font-weight: 600;
   color: #1d5c55;
   background: #e6f7f4;
   border: 2px solid #99dcd3;
   border-radius: 999px;
-  padding: 8px 18px;
+  padding: 6px 14px;
+}
+
+.level-pill {
+  background: #ffffff;
+  color: #21867a;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #b5e6df;
+}
+
+.breed-pill {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.catch-pill {
+  padding-left: 4px;
+  border-left: 1.5px solid #b5e6df;
 }
 
 .score-badge strong {
-  font-size: 1.25rem;
+  font-size: 1.12rem;
   color: #d95634;
 }
 
@@ -1019,6 +1144,29 @@ body {
   width: 100%;
   height: 100%;
   transform-origin: center center;
+}
+
+.level-up-toast {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: var(--accent-dark);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid #ffb38a;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(61, 44, 46, 0.16);
+  z-index: 6;
+  animation: popIn 0.28s ease forwards;
+}
+
+.level-up-toast[hidden] {
+  display: none;
 }
 
 .player-cat.is-tired {
@@ -1112,7 +1260,7 @@ body {
 }
 
 .game-over-card {
-  max-width: 420px;
+  max-width: 440px;
   width: 100%;
   padding: 28px 24px;
   text-align: center;
