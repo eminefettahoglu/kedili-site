@@ -20,9 +20,12 @@
   const gameArena = document.getElementById("game-arena");
   const playerCatEl = document.getElementById("player-cat");
   const playerCatFlipEl = document.getElementById("player-cat-flip");
+  const levelUpToastEl = document.getElementById("level-up-toast");
   const sleepZzzEl = document.getElementById("sleep-zzz");
   const gameMouseEl = document.getElementById("game-mouse");
   const gameMouseFlipEl = document.getElementById("game-mouse-flip");
+  const levelCounterEl = document.getElementById("level-counter");
+  const activeBreedLabelEl = document.getElementById("active-breed-label");
   const catchCounterEl = document.getElementById("catch-counter");
   const energyLabelEl = document.getElementById("energy-label");
   const energyFillEl = document.getElementById("energy-fill");
@@ -30,6 +33,7 @@
   const gameOverSummary = document.getElementById("game-over-summary");
   const dpadButtons = document.querySelectorAll(".dpad-btn");
 
+  // Katalogdaki 12 kedi türü (oyundaki 1-12 seviyeler bu sırayı kullanır)
   const BREED_CATALOG = [
     {
       id: "van-kedisi",
@@ -832,18 +836,56 @@
     spawnCats();
   }
 
-  // ---------------- FARE YAKALAMA MİNİ OYUNU ----------------
+  // ---------------- FARE YAKALAMA MİNİ OYUNU (SEVİYE = KEDİ TÜRÜ) ----------------
   const gameState = {
     active: false,
     sleeping: false,
     rafId: null,
     lastTime: 0,
     score: 0,
+    level: 1,
     energy: 100,
+    toastTimer: null,
     cat: { x: 140, y: 180, dir: 1, w: 112, h: 84 },
     mouse: { x: 460, y: 240, vx: 150, vy: 110, dir: 1, w: 64, h: 44, wanderTimer: 0 },
     keys: { up: false, down: false, left: false, right: false },
   };
+
+  function getBreedForLevel(level) {
+    const idx = Math.max(0, level - 1) % BREED_CATALOG.length;
+    return BREED_CATALOG[idx];
+  }
+
+  function getShortBreedName(fullName) {
+    return fullName.replace(/\s*\(.*?\)\s*/g, "").trim();
+  }
+
+  function applyBreedToPlayerCat(level, showToast = false) {
+    const breed = getBreedForLevel(level);
+    const shortName = getShortBreedName(breed.name);
+
+    if (playerCatFlipEl) {
+      playerCatFlipEl.innerHTML = createCatSVG(breed.visual);
+    }
+
+    if (levelCounterEl) {
+      levelCounterEl.textContent = String(level);
+    }
+    if (activeBreedLabelEl) {
+      activeBreedLabelEl.textContent = shortName;
+    }
+
+    setPlayerCatEyes(gameState.sleeping ? "sleep" : "open");
+
+    if (showToast && levelUpToastEl) {
+      if (gameState.toastTimer) clearTimeout(gameState.toastTimer);
+      levelUpToastEl.textContent = `Seviye ${level}: ${shortName}! 🐾`;
+      levelUpToastEl.hidden = false;
+      gameState.toastTimer = setTimeout(() => {
+        if (levelUpToastEl) levelUpToastEl.hidden = true;
+      }, 1700);
+    }
+  }
 
   function setPlayerCatEyes(mode) {
     if (!playerCatEl) return;
@@ -902,7 +944,7 @@
     gameState.mouse.x = bestX;
     gameState.mouse.y = bestY;
     const angle = Math.random() * Math.PI * 2;
-    const baseSpeed = 165 + Math.min(gameState.score * 10, 110);
+    const baseSpeed = 165 + Math.min((gameState.level - 1) * 10, 110);
     gameState.mouse.vx = Math.cos(angle) * baseSpeed;
     gameState.mouse.vy = Math.sin(angle) * baseSpeed;
   }
@@ -924,15 +966,18 @@
     gameState.energy = 0;
     updateEnergyUI();
 
+    const finalBreed = getShortBreedName(getBreedForLevel(gameState.level).name);
+
     if (playerCatEl) {
       playerCatEl.classList.remove("is-running", "is-tired");
       playerCatEl.classList.add("is-sleeping");
     }
+    if (levelUpToastEl) levelUpToastEl.hidden = true;
     if (sleepZzzEl) sleepZzzEl.hidden = false;
     setPlayerCatEyes("sleep");
 
     if (gameOverSummary) {
-      gameOverSummary.innerHTML = `Koşuşturmaca boyunca toplam <strong>${gameState.score}</strong> fare yakaladın.`;
+      gameOverSummary.innerHTML = `<strong>Seviye ${gameState.level} (${finalBreed})</strong> olarak toplam <strong>${gameState.score}</strong> fare yakaladın.`;
     }
     if (gameOverOverlay) {
       gameOverOverlay.hidden = false;
@@ -943,10 +988,6 @@
     if (!gameArena) return;
     stopMiniGame();
 
-    if (playerCatFlipEl && !playerCatFlipEl.innerHTML.trim()) {
-      playerCatFlipEl.innerHTML = createCatSVG(BREED_CATALOG[6].visual);
-    }
-
     const rect = gameArena.getBoundingClientRect();
     const arenaW = Math.max(320, rect.width || window.innerWidth - 40);
     const arenaH = Math.max(260, rect.height || window.innerHeight - 180);
@@ -955,6 +996,7 @@
     gameState.sleeping = false;
     gameState.lastTime = 0;
     gameState.score = 0;
+    gameState.level = 1;
     gameState.energy = 100;
     gameState.keys = { up: false, down: false, left: false, right: false };
 
@@ -965,10 +1007,13 @@
     if (catchCounterEl) catchCounterEl.textContent = "0";
     if (gameOverOverlay) gameOverOverlay.hidden = true;
     if (sleepZzzEl) sleepZzzEl.hidden = true;
+    if (levelUpToastEl) levelUpToastEl.hidden = true;
     if (playerCatEl) {
       playerCatEl.classList.remove("is-sleeping", "is-tired", "is-running");
     }
-    setPlayerCatEyes("open");
+
+    // 1. seviyede katalogdaki ilk türle (Van Kedisi) başla
+    applyBreedToPlayerCat(1, false);
     updateEnergyUI();
 
     spawnMouseFarFromCat(arenaW, arenaH);
@@ -983,6 +1028,10 @@
       cancelAnimationFrame(gameState.rafId);
       gameState.rafId = null;
     }
+    if (gameState.toastTimer) {
+      clearTimeout(gameState.toastTimer);
+      gameState.toastTimer = null;
+    }
   }
 
   function updateMiniGame(timestamp) {
@@ -995,7 +1044,6 @@
     const arenaW = gameArena.clientWidth;
     const arenaH = gameArena.clientHeight;
 
-    // 1. Oyuncu kedisinin yön tuşlarıyla hareketi ve yorulma mekaniği
     let moveX = 0;
     let moveY = 0;
     if (gameState.keys.left) moveX -= 1;
@@ -1013,7 +1061,6 @@
       moveX /= len;
       moveY /= len;
 
-      // Yorgunluk arttıkça kedi biraz yavaşlar
       const fatigueFactor = 0.58 + 0.42 * (gameState.energy / 100);
       const catSpeed = 305 * fatigueFactor;
 
@@ -1026,10 +1073,8 @@
       gameState.cat.x = Math.max(8, Math.min(arenaW - gameState.cat.w - 8, gameState.cat.x));
       gameState.cat.y = Math.max(8, Math.min(arenaH - gameState.cat.h - 8, gameState.cat.y));
 
-      // Koşarken yakalayamadığı her saniye enerji düşer
       gameState.energy -= 11.5 * dt;
     } else {
-      // Dururken bile kovalamaca heyecanından çok hafif yorulur
       gameState.energy -= 2.2 * dt;
     }
 
@@ -1041,7 +1086,6 @@
 
     updateEnergyUI();
 
-    // 2. Farenin kediden kaçma ve arena içinde gezinme hareketi
     const catCenterX = gameState.cat.x + gameState.cat.w * 0.5;
     const catCenterY = gameState.cat.y + gameState.cat.h * 0.5;
     const mouseCenterX = gameState.mouse.x + gameState.mouse.w * 0.5;
@@ -1059,14 +1103,13 @@
       gameState.mouse.vy += Math.sin(randomAngle) * 90;
     }
 
-    // Kedi yaklaştığında fare ters yöne hızlanır
     if (distToCat < 240 && distToCat > 1) {
       const fleeStrength = (1 - distToCat / 240) * 520;
       gameState.mouse.vx += (awayX / distToCat) * fleeStrength * dt;
       gameState.mouse.vy += (awayY / distToCat) * fleeStrength * dt;
     }
 
-    const maxMouseSpeed = 235 + Math.min(gameState.score * 10, 115);
+    const maxMouseSpeed = 235 + Math.min((gameState.level - 1) * 10, 115);
     const currentMouseSpeed = Math.hypot(gameState.mouse.vx, gameState.mouse.vy);
     if (currentMouseSpeed > maxMouseSpeed) {
       gameState.mouse.vx = (gameState.mouse.vx / currentMouseSpeed) * maxMouseSpeed;
@@ -1079,7 +1122,6 @@
     gameState.mouse.x += gameState.mouse.vx * dt;
     gameState.mouse.y += gameState.mouse.vy * dt;
 
-    // Duvarlardan sekme
     const pad = 12;
     if (gameState.mouse.x <= pad) {
       gameState.mouse.x = pad;
@@ -1101,17 +1143,19 @@
       gameState.mouse.dir = gameState.mouse.vx >= 0 ? 1 : -1;
     }
 
-    // 3. Yakalama kontrolü
     const updatedMouseCenterX = gameState.mouse.x + gameState.mouse.w * 0.5;
     const updatedMouseCenterY = gameState.mouse.y + gameState.mouse.h * 0.5;
     const catchDist = Math.hypot(updatedMouseCenterX - catCenterX, updatedMouseCenterY - catCenterY);
 
     if (catchDist < 54) {
       gameState.score += 1;
+      gameState.level += 1;
       if (catchCounterEl) catchCounterEl.textContent = String(gameState.score);
 
-      // Yakalayınca enerji biraz tazelenir
-      gameState.energy = Math.min(100, gameState.energy + 24);
+      // Yeni seviyeye denk gelen katalog kedi türüne dönüş
+      applyBreedToPlayerCat(gameState.level, true);
+
+      gameState.energy = Math.min(100, gameState.energy + 28);
       updateEnergyUI();
 
       if (playerCatEl) spawnHeartsAround(playerCatEl);
@@ -1126,7 +1170,7 @@
     clearTransitionTimers();
     runCloudTransition({
       paw: "🐭",
-      message: "Oyun başlıyor! Fareyi yakalamaya hazır mısın?",
+      message: "Oyun başlıyor! Fareleri yakala, yeni kedi türlerini aç!",
       initialDelay: 0,
       onMidpoint: () => {
         if (mainSite) mainSite.hidden = true;

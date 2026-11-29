@@ -194,7 +194,9 @@
       </div>
 
       <div class="score-badge" aria-live="polite">
-        🐭 Yakalanan: <strong id="catch-counter">0</strong>
+        <span class="level-pill">Seviye <strong id="level-counter">1</strong>/12</span>
+        <span class="breed-pill" id="active-breed-label">Van Kedisi</span>
+        <span class="catch-pill">🐭 Yakalanan: <strong id="catch-counter">0</strong></span>
       </div>
     </div>
 
@@ -203,6 +205,7 @@
 
       <!-- Oyuncu Kedisi -->
       <div id="player-cat" class="player-cat" aria-label="Oyuncu kedisi">
+        <div id="level-up-toast" class="level-up-toast" hidden></div>
         <div id="player-cat-flip" class="player-cat-flip"></div>
         <span id="sleep-zzz" class="sleep-zzz" hidden>Zzz...</span>
       </div>
@@ -229,7 +232,7 @@
           <span class="game-over-icon">😴🐾</span>
           <h2>Kedi Çok Yoruldu ve Uyudu!</h2>
           <p id="game-over-summary">
-            Koşuşturmaca boyunca toplam <strong>0</strong> fare yakaladın.
+            Seviye 1 (Van Kedisi) olarak toplam <strong>0</strong> fare yakaladın.
           </p>
           <div class="game-over-buttons">
             <button id="restart-game-btn" class="replay-btn" type="button">
@@ -245,7 +248,7 @@
 
     <div class="game-controls-bar">
       <p class="controls-hint">
-        Klavyedeki <strong>Yön Tuşları (↑ ↓ ← →)</strong> veya <strong>W A S D</strong> ile kediyi hareket ettir. Yakalayamadıkça kedi yorulur!
+        <strong>Yön Tuşları (↑ ↓ ← →)</strong> veya <strong>W A S D</strong> ile oyna. Her fare yakalayışta seviye atlar ve katalogdaki sıradaki kedi türüne dönüşürsün!
       </p>
       <div class="touch-dpad" aria-label="Dokunmatik yön tuşları">
         <button type="button" class="dpad-btn" data-dir="up" aria-label="Yukarı">↑</button>
