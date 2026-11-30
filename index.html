@@ -200,25 +200,46 @@
         <button id="open-game-btn" class="game-nav-btn" type="button">
           🐭 Fare Yakalama Oyunu
         </button>
+        <button id="open-profile-btn" class="profile-nav-btn" type="button">
+          👤 Bilgilerim
+        </button>
         <button id="replay-intro-btn" class="replay-btn" type="button">
           Girişi Tekrar İzle
         </button>
       </nav>
     </header>
 
-    <!-- Siteyi Açan Kişi Bölümü -->
-    <section id="visitor-profile" class="visitor-profile" aria-label="Site Sahibi ve Ziyaretçi Bilgileri">
-      <div class="visitor-card">
+    <section class="breeds-section" aria-label="Kedi Irkları ve Özellikleri">
+      <div class="breeds-intro">
+        <span class="badge">🐾 Kedi Dünyası</span>
+        <h1>Kedi Irkları ve Özellikleri</h1>
+        <p>
+          Farklı kedi ırklarının karakteristik çizimlerini, tüy yapılarını ve huy özelliklerini aşağıda sırayla inceleyebilirsin.
+        </p>
+      </div>
+
+      <div id="breeds-list" class="breeds-list"></div>
+    </section>
+
+    <!-- Bilgilerim Butonuna Basıldığında Açılan / Odaklanan Kişisel Bilgi Alanı -->
+    <section id="visitor-profile" class="visitor-profile" hidden aria-label="Kullanıcı Bilgileri">
+      <div class="profile-backdrop-art" aria-hidden="true">
+        <span class="profile-orb profile-orb-1"></span>
+        <span class="profile-orb profile-orb-2"></span>
+        <span class="profile-paw-bg">🐾</span>
+      </div>
+
+      <div id="visitor-card" class="visitor-card">
         <div class="visitor-badge-row">
-          <span class="visitor-tag">✨ Siteyi Açan Misafir</span>
-          <button id="jump-siamese-btn" class="fav-breed-chip" type="button" title="Favori türüne git">
-            🩵 Favori Tür: Siyam Kedisi
+          <span class="visitor-tag">✨ Ziyaretçi Profili</span>
+          <button id="jump-siamese-btn" class="fav-breed-chip" type="button">
+            🩵 Siyam Kedisi Kartına Git
           </button>
         </div>
 
         <h2 class="visitor-name">Emine Fettahoğlu</h2>
         <p class="visitor-intro">
-          Kedili dünyaya hoş geldin! Bu köşede senin profil bilgilerin yer alıyor.
+          Siteyi açan kişinin bilgileri ve iletişim bağlantıları:
         </p>
 
         <dl class="visitor-details">
@@ -243,19 +264,26 @@
             <dd>Siyam Kedisi</dd>
           </div>
         </dl>
-      </div>
-    </section>
 
-    <section class="breeds-section" aria-label="Kedi Irkları ve Özellikleri">
-      <div class="breeds-intro">
-        <span class="badge">🐾 Kedi Dünyası</span>
-        <h1>Kedi Irkları ve Özellikleri</h1>
-        <p>
-          Farklı kedi ırklarının karakteristik çizimlerini, tüy yapılarını ve huy özelliklerini aşağıda sırayla inceleyebilirsin.
-        </p>
+        <div class="visitor-links">
+          <a
+            href="https://github.com/eminefettahoglu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="profile-link-btn github-link"
+          >
+            <span>🐙 GitHub:</span>
+            <strong>github.com/eminefettahoglu</strong>
+          </a>
+          <a
+            href="mailto:eminefettah80@gmail.com"
+            class="profile-link-btn email-link"
+          >
+            <span>✉️ E-posta:</span>
+            <strong>eminefettah80@gmail.com</strong>
+          </a>
+        </div>
       </div>
-
-      <div id="breeds-list" class="breeds-list"></div>
     </section>
   </main>
 
@@ -282,18 +310,14 @@
       aria-label="Kedi kafasına bas. Tıklayınca miyavlar ve dil çıkarır, üst üste basınca kızar!"
     >
       <svg class="side-cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <!-- Kulaklar -->
         <polygon points="22,46 28,12 52,32" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" stroke-linejoin="round" />
         <polygon points="27,40 31,20 46,32" fill="#5C4033" />
         <polygon points="68,32 92,12 98,46" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" stroke-linejoin="round" />
         <polygon points="74,32 89,20 93,40" fill="#5C4033" />
 
-        <!-- Kafa -->
         <ellipse cx="60" cy="66" rx="42" ry="37" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" />
-        <!-- Siyam tarzı yumuşak yüz maskesi -->
         <ellipse cx="60" cy="72" rx="25" ry="20" fill="#D9B99B" opacity="0.55" />
 
-        <!-- Gözler -->
         <g class="side-eyes">
           <circle cx="44" cy="60" r="6.5" fill="#2563EB" />
           <circle cx="76" cy="60" r="6.5" fill="#2563EB" />
@@ -301,16 +325,13 @@
           <circle cx="77.8" cy="58" r="2.2" fill="#FFFFFF" />
         </g>
 
-        <!-- Kızgın Kaşlar (ard arda basıldığında görünür) -->
         <g class="side-angry-brows">
           <path d="M35 48 L52 54" stroke="#5C2B29" stroke-width="4" stroke-linecap="round" />
           <path d="M85 48 L68 54" stroke="#5C2B29" stroke-width="4" stroke-linecap="round" />
         </g>
 
-        <!-- Burun -->
         <polygon points="55,69 65,69 60,75" fill="#FF8FA3" stroke="#9E475A" stroke-width="1.5" stroke-linejoin="round" />
 
-        <!-- Dil (her basıldığında çıkar) -->
         <path
           class="side-cat-tongue"
           d="M56 79 Q60 93 64 79 Z"
@@ -320,10 +341,8 @@
           stroke-linejoin="round"
         />
 
-        <!-- Ağız -->
         <path d="M52 77 Q56 81 60 77 Q64 81 68 77" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
 
-        <!-- Bıyıklar -->
         <path d="M22 67 L38 69 M22 74 L38 73" stroke="#6E5240" stroke-width="2" stroke-linecap="round" />
         <path d="M98 67 L82 69 M98 74 L82 73" stroke="#6E5240" stroke-width="2" stroke-linecap="round" />
       </svg>
@@ -332,7 +351,6 @@
 
   <!-- Mini Oyun Ekranı -->
   <section id="mini-game-view" class="mini-game-view" hidden aria-label="Fare Yakalama Mini Oyunu">
-    <!-- Mini Oyun Gökyüzü ve Arka Plan Dekoru -->
     <div class="game-sky-bg" aria-hidden="true">
       <div class="game-sun"></div>
       <div class="game-cloud game-cloud-1"></div>
@@ -361,7 +379,6 @@
     </div>
 
     <div id="game-arena" class="game-arena">
-      <!-- Çim, Çiçek ve Doğa Öğeleri -->
       <div class="arena-decor" aria-hidden="true">
         <div class="grass-tuft tuft-1"></div>
         <div class="grass-tuft tuft-2"></div>
@@ -382,14 +399,12 @@
         <div class="meadow-pebble pebble-3"></div>
       </div>
 
-      <!-- Oyuncu Kedisi -->
       <div id="player-cat" class="player-cat" aria-label="Oyuncu kedisi">
         <div id="level-up-toast" class="level-up-toast" hidden></div>
         <div id="player-cat-flip" class="player-cat-flip"></div>
         <span id="sleep-zzz" class="sleep-zzz" hidden>Zzz...</span>
       </div>
 
-      <!-- Kaçan Fare -->
       <div id="game-mouse" class="game-mouse" aria-label="Kaçan fare">
         <div id="game-mouse-flip" class="game-mouse-flip">
           <svg class="mouse-svg" viewBox="0 0 80 54" xmlns="http://www.w3.org/2000/svg">
@@ -405,7 +420,6 @@
         </div>
       </div>
 
-      <!-- Oyun Bitti / Uyudu Kartı -->
       <div id="game-over-overlay" class="game-over-overlay" hidden>
         <div class="game-over-card">
           <span class="game-over-icon">😴🐾</span>

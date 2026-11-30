@@ -10,6 +10,9 @@
   const mainSite = document.getElementById("main-site");
   const replayIntroBtn = document.getElementById("replay-intro-btn");
   const breedsList = document.getElementById("breeds-list");
+  const openProfileBtn = document.getElementById("open-profile-btn");
+  const visitorProfile = document.getElementById("visitor-profile");
+  const visitorCard = document.getElementById("visitor-card");
   const jumpSiameseBtn = document.getElementById("jump-siamese-btn");
 
   // Sağ kenar etkileşimli kedi kafası elemanları
@@ -39,7 +42,6 @@
   const gameOverSummary = document.getElementById("game-over-summary");
   const dpadButtons = document.querySelectorAll(".dpad-btn");
 
-  // Katalogdaki 12 kedi türü (oyundaki 1-12 seviyeler bu sırayı kullanır)
   const BREED_CATALOG = [
     {
       id: "van-kedisi",
@@ -375,6 +377,7 @@
   let isSiteUnlocked = false;
   let transitionTimers = [];
   let isCloudTransitioning = false;
+  let highlightTimer = null;
 
   let dragState = {
     active: false,
@@ -383,6 +386,37 @@
     offsetY: 0,
     hoveredCat: null,
   };
+
+  // ---------------- BİLGİLERİM BUTONU ETKİLEŞİMİ ----------------
+  function showAndScrollToProfile() {
+    if (!visitorProfile) return;
+    visitorProfile.hidden = false;
+    visitorProfile.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    if (visitorCard) {
+      visitorCard.classList.remove("is-highlighted");
+      void visitorCard.offsetWidth;
+      visitorCard.classList.add("is-highlighted");
+      if (highlightTimer) clearTimeout(highlightTimer);
+      highlightTimer = setTimeout(() => {
+        if (visitorCard) visitorCard.classList.remove("is-highlighted");
+      }, 950);
+    }
+  }
+
+  if (openProfileBtn) {
+    openProfileBtn.addEventListener("click", showAndScrollToProfile);
+  }
+
+  if (jumpSiameseBtn) {
+    jumpSiameseBtn.addEventListener("click", () => {
+      const siameseEl = document.getElementById("breed-siyam-kedisi");
+      if (siameseEl) {
+        siameseEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      playMeowSound(false);
+    });
+  }
 
   // ---------------- SAĞ KENAR KEDİ KAFASI ETKİLEŞİMİ ----------------
   const sideCatState = {
@@ -463,14 +497,12 @@
     sideCatState.clickTimestamps = sideCatState.clickTimestamps.filter((t) => now - t < 1300);
     sideCatState.clickTimestamps.push(now);
 
-    // Her basışta dil çıkar ve miyavla
     sideCatWidget.classList.add("is-licking");
     if (sideCatState.lickTimer) clearTimeout(sideCatState.lickTimer);
     sideCatState.lickTimer = setTimeout(() => {
       sideCatWidget.classList.remove("is-licking");
     }, 520);
 
-    // Ard arda 3 veya daha fazla basıldığında kız, kaş çat ve pati at
     if (sideCatState.clickTimestamps.length >= 3) {
       sideCatState.clickTimestamps = [];
       sideCatWidget.classList.add("is-angry");
@@ -498,16 +530,6 @@
 
   if (sideCatBtn) {
     sideCatBtn.addEventListener("click", onSideCatClick);
-  }
-
-  if (jumpSiameseBtn) {
-    jumpSiameseBtn.addEventListener("click", () => {
-      const siameseEl = document.getElementById("breed-siyam-kedisi");
-      if (siameseEl) {
-        siameseEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      playMeowSound(false);
-    });
   }
 
   function getIntroCatConfig(breed) {
@@ -959,6 +981,7 @@
     isSiteUnlocked = false;
     if (mainSite) mainSite.hidden = true;
     if (miniGameView) miniGameView.hidden = true;
+    if (visitorProfile) visitorProfile.hidden = true;
     if (introGate) introGate.classList.remove("is-opening");
     if (cloudCurtain) cloudCurtain.classList.remove("is-visible", "is-parting");
     if (catFood) catFood.classList.remove("is-consumed");
