@@ -10,10 +10,10 @@
     href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Giriş / Kedi Besleme Kapısı -->
   <section id="intro-gate" class="intro-gate" aria-label="Hoş geldiniz ekranı">
     <div class="sky-decor" aria-hidden="true">
       <div class="sun"></div>
@@ -72,10 +72,8 @@
     </div>
   </section>
 
-  <!-- Bulut Geçiş Perdesi -->
   <div id="cloud-curtain" class="cloud-curtain" aria-hidden="true">
     <div class="cloud-mist"></div>
-
     <div class="cloud-wing cloud-wing-left cloud-layer-back">
       <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -84,13 +82,9 @@
             <stop offset="100%" stop-color="#edf6ff" stop-opacity="0.88" />
           </linearGradient>
         </defs>
-        <path
-          d="M-40,-30 L520,-30 C610,15 625,110 565,165 C655,205 660,335 580,390 C665,450 655,585 570,635 C630,700 595,805 495,830 L-40,830 Z"
-          fill="url(#cloudBackGradL)"
-        />
+        <path d="M-40,-30 L520,-30 C610,15 625,110 565,165 C655,205 660,335 580,390 C665,450 655,585 570,635 C630,700 595,805 495,830 L-40,830 Z" fill="url(#cloudBackGradL)" />
       </svg>
     </div>
-
     <div class="cloud-wing cloud-wing-right cloud-layer-back">
       <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -99,13 +93,9 @@
             <stop offset="100%" stop-color="#edf6ff" stop-opacity="0.88" />
           </linearGradient>
         </defs>
-        <path
-          d="M740,-30 L180,-30 C90,15 75,110 135,165 C45,205 40,335 120,390 C35,450 45,585 130,635 C70,700 105,805 205,830 L740,830 Z"
-          fill="url(#cloudBackGradR)"
-        />
+        <path d="M740,-30 L180,-30 C90,15 75,110 135,165 C45,205 40,335 120,390 C35,450 45,585 130,635 C70,700 105,805 205,830 L740,830 Z" fill="url(#cloudBackGradR)" />
       </svg>
     </div>
-
     <div class="cloud-wing cloud-wing-left cloud-layer-front">
       <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -115,17 +105,9 @@
             <stop offset="100%" stop-color="#f7efe8" />
           </linearGradient>
         </defs>
-        <path
-          d="M-50,-40 L485,-40 C555,5 565,85 505,130 C590,145 635,220 585,295 C655,335 660,445 585,495 C645,545 635,650 555,690 C605,745 570,815 470,840 L-50,840 Z"
-          fill="url(#cloudFrontGradL)"
-        />
-        <circle cx="470" cy="115" r="95" fill="#ffffff" opacity="0.72" />
-        <circle cx="520" cy="300" r="115" fill="#ffffff" opacity="0.65" />
-        <circle cx="495" cy="510" r="110" fill="#ffffff" opacity="0.68" />
-        <circle cx="445" cy="700" r="98" fill="#ffffff" opacity="0.72" />
+        <path d="M-50,-40 L485,-40 C555,5 565,85 505,130 C590,145 635,220 585,295 C655,335 660,445 585,495 C645,545 635,650 555,690 C605,745 570,815 470,840 L-50,840 Z" fill="url(#cloudFrontGradL)" />
       </svg>
     </div>
-
     <div class="cloud-wing cloud-wing-right cloud-layer-front">
       <svg class="cloud-bank-svg" viewBox="0 0 700 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -135,77 +117,36 @@
             <stop offset="100%" stop-color="#f7efe8" />
           </linearGradient>
         </defs>
-        <path
-          d="M750,-40 L215,-40 C145,5 135,85 195,130 C110,145 65,220 115,295 C45,335 40,445 115,495 C55,545 65,650 145,690 C95,745 130,815 230,840 L750,840 Z"
-          fill="url(#cloudFrontGradR)"
-        />
-        <circle cx="230" cy="115" r="95" fill="#ffffff" opacity="0.72" />
-        <circle cx="180" cy="300" r="115" fill="#ffffff" opacity="0.65" />
-        <circle cx="205" cy="510" r="110" fill="#ffffff" opacity="0.68" />
-        <circle cx="255" cy="700" r="98" fill="#ffffff" opacity="0.72" />
+        <path d="M750,-40 L215,-40 C145,5 135,85 195,130 C110,145 65,220 115,295 C45,335 40,445 115,495 C55,545 65,650 145,690 C95,745 130,815 230,840 L750,840 Z" fill="url(#cloudFrontGradR)" />
       </svg>
     </div>
-
     <div class="transition-message">
       <span id="transition-paw" class="transition-paw">🐾</span>
       <p id="transition-text" class="transition-text">Hoş geldin! Karnı doyan kedi kapıyı açtı.</p>
     </div>
   </div>
 
-  <!-- Besleme sonrası açılan ana site alanı -->
   <main id="main-site" class="main-site" hidden>
-    <!-- Katalog Arka Plan Şekilleri -->
     <div class="catalog-bg-shapes" aria-hidden="true">
       <div class="bg-blob bg-blob-1"></div>
       <div class="bg-blob bg-blob-2"></div>
       <div class="bg-blob bg-blob-3"></div>
       <div class="bg-ring bg-ring-1"></div>
       <div class="bg-ring bg-ring-2"></div>
-
-      <svg class="bg-wave-top" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M0,0 L1440,0 L1440,145 C1210,210 980,75 720,130 C460,185 230,80 0,150 Z"
-          fill="rgba(235, 134, 72, 0.14)"
-        />
-      </svg>
-
-      <svg class="bg-paw-stamp bg-paw-1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="64" rx="22" ry="17" fill="currentColor" />
-        <circle cx="25" cy="40" r="9" fill="currentColor" />
-        <circle cx="42" cy="27" r="9.5" fill="currentColor" />
-        <circle cx="59" cy="27" r="9.5" fill="currentColor" />
-        <circle cx="75" cy="40" r="9" fill="currentColor" />
-      </svg>
-
-      <svg class="bg-paw-stamp bg-paw-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="64" rx="22" ry="17" fill="currentColor" />
-        <circle cx="25" cy="40" r="9" fill="currentColor" />
-        <circle cx="42" cy="27" r="9.5" fill="currentColor" />
-        <circle cx="59" cy="27" r="9.5" fill="currentColor" />
-        <circle cx="75" cy="40" r="9" fill="currentColor" />
-      </svg>
-
-      <svg class="bg-paw-stamp bg-paw-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="64" rx="22" ry="17" fill="currentColor" />
-        <circle cx="25" cy="40" r="9" fill="currentColor" />
-        <circle cx="42" cy="27" r="9.5" fill="currentColor" />
-        <circle cx="59" cy="27" r="9.5" fill="currentColor" />
-        <circle cx="75" cy="40" r="9" fill="currentColor" />
-      </svg>
     </div>
 
     <header class="site-header">
       <div class="site-brand">🐾 Kedili Site</div>
       <nav class="header-actions" aria-label="Site menüsü">
-        <button id="open-game-btn" class="game-nav-btn" type="button">
-          🐭 Fare Yakalama Oyunu
-        </button>
-        <button id="open-profile-btn" class="profile-nav-btn" type="button">
-          👤 Bilgilerim
-        </button>
-        <button id="replay-intro-btn" class="replay-btn" type="button">
-          Girişi Tekrar İzle
-        </button>
+        <button id="open-map-btn" class="nav-pill nav-map" type="button">🗺️ İstanbul Haritası</button>
+        <button id="open-quiz-btn" class="nav-pill nav-quiz" type="button">🧩 Hangi Kedisin?</button>
+        <button id="open-sound-btn" class="nav-pill nav-sound" type="button">🔊 Miyav Tahtası</button>
+        <button id="open-builder-btn" class="nav-pill nav-builder" type="button">🎨 Kedi Tasarla</button>
+        <button id="open-care-btn" class="nav-pill nav-care" type="button">🩺 Bakım Rehberi</button>
+        <button id="open-game-btn" class="game-nav-btn" type="button">🐭 Fare Oyunu</button>
+        <button id="open-profile-btn" class="profile-nav-btn" type="button">👤 Bilgilerim</button>
+        <button id="theme-toggle-btn" class="replay-btn" type="button">🌙 Gece</button>
+        <button id="replay-intro-btn" class="replay-btn" type="button">Girişi İzle</button>
       </nav>
     </header>
 
@@ -213,89 +154,41 @@
       <div class="breeds-intro">
         <span class="badge">🐾 Kedi Dünyası</span>
         <h1>Kedi Irkları ve Özellikleri</h1>
-        <p>
-          Farklı kedi ırklarının karakteristik çizimlerini, tüy yapılarını ve huy özelliklerini aşağıda sırayla inceleyebilirsin.
-        </p>
+        <p>Farklı kedi ırklarının karakteristik çizimlerini, tüy yapılarını ve huy özelliklerini aşağıda sırayla inceleyebilirsin.</p>
       </div>
-
       <div id="breeds-list" class="breeds-list"></div>
     </section>
   </main>
 
-  <!-- Ayrı Tam Ekran Bilgilerim Sayfası (Oyun Ekranı Mantığıyla) -->
-  <section id="profile-page-view" class="profile-page-view" hidden aria-label="Kullanıcı Bilgileri Sayfası">
-    <div class="profile-page-bg" aria-hidden="true">
-      <span class="profile-orb profile-orb-1"></span>
-      <span class="profile-orb profile-orb-2"></span>
-      <span class="profile-orb profile-orb-3"></span>
-      <span class="profile-paw-bg profile-paw-bg-1">🐾</span>
-      <span class="profile-paw-bg profile-paw-bg-2">🐾</span>
-    </div>
-
-    <div class="profile-page-shell">
-      <div class="profile-page-hud">
-        <button id="back-from-profile-btn" class="game-back-btn" type="button">
-          ← Kataloğa Dön
-        </button>
-        <div class="profile-hud-title">👤 Bilgilerim</div>
-        <button id="profile-to-game-btn" class="game-nav-btn" type="button">
-          🐭 Fare Yakalama Oyunu
-        </button>
+  <!-- 1. BİLGİLERİM SAYFASI -->
+  <section id="profile-page-view" class="page-view profile-page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">👤 Bilgilerim</div>
+        <button class="game-nav-btn" data-go-game type="button">🐭 Fare Oyunu</button>
       </div>
-
-      <div class="profile-page-content">
-        <div id="visitor-card" class="visitor-card">
+      <div class="page-content">
+        <div class="visitor-card">
           <div class="visitor-badge-row">
             <span class="visitor-tag">✨ Ziyaretçi Profili</span>
-            <button id="jump-siamese-btn" class="fav-breed-chip" type="button">
-              🩵 Siyam Kedisi Kartına Git
-            </button>
+            <button id="jump-siamese-btn" class="fav-breed-chip" type="button">🩵 Siyam Kedisi Kartına Git</button>
           </div>
-
           <h2 class="visitor-name">Emine Fettahoğlu</h2>
-          <p class="visitor-intro">
-            Siteyi açan kişinin bilgileri ve iletişim bağlantıları:
-          </p>
-
+          <p class="visitor-intro">Siteyi açan kişinin bilgileri ve iletişim bağlantıları:</p>
           <dl class="visitor-details">
-            <div class="visitor-detail-item">
-              <dt>İsim</dt>
-              <dd>Emine Fettahoğlu</dd>
-            </div>
-            <div class="visitor-detail-item">
-              <dt>Yaş</dt>
-              <dd>18</dd>
-            </div>
-            <div class="visitor-detail-item">
-              <dt>Okuduğu Bölüm</dt>
-              <dd>Sosyal Hizmet</dd>
-            </div>
-            <div class="visitor-detail-item">
-              <dt>Üniversite</dt>
-              <dd>İstanbul Sabahattin Zaim Üniversitesi</dd>
-            </div>
-            <div class="visitor-detail-item visitor-detail-wide">
-              <dt>En Sevdiği Kedi Türü</dt>
-              <dd>Siyam Kedisi</dd>
-            </div>
+            <div class="visitor-detail-item"><dt>İsim</dt><dd>Emine Fettahoğlu</dd></div>
+            <div class="visitor-detail-item"><dt>Yaş</dt><dd>18</dd></div>
+            <div class="visitor-detail-item"><dt>Okuduğu Bölüm</dt><dd>Sosyal Hizmet</dd></div>
+            <div class="visitor-detail-item"><dt>Üniversite</dt><dd>İstanbul Sabahattin Zaim Üniversitesi</dd></div>
+            <div class="visitor-detail-item visitor-detail-wide"><dt>En Sevdiği Kedi Türü</dt><dd>Siyam Kedisi</dd></div>
           </dl>
-
           <div class="visitor-links">
-            <a
-              href="https://github.com/eminefettahoglu"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="profile-link-btn github-link"
-            >
-              <span>🐙 GitHub:</span>
-              <strong>github.com/eminefettahoglu</strong>
+            <a href="https://github.com/eminefettahoglu" target="_blank" rel="noopener noreferrer" class="profile-link-btn">
+              <span>🐙 GitHub:</span><strong>github.com/eminefettahoglu</strong>
             </a>
-            <a
-              href="mailto:eminefettah80@gmail.com"
-              class="profile-link-btn email-link"
-            >
-              <span>✉️ E-posta:</span>
-              <strong>eminefettah80@gmail.com</strong>
+            <a href="mailto:eminefettah80@gmail.com" class="profile-link-btn">
+              <span>✉️ E-posta:</span><strong>eminefettah80@gmail.com</strong>
             </a>
           </div>
         </div>
@@ -303,14 +196,190 @@
     </div>
   </section>
 
-  <!-- Sitenin Sağ Kenarındaki Etkileşimli Kedi Kafası -->
+  <!-- 2. İSTANBUL KEDİ HARİTASI SAYFASI -->
+  <section id="map-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">🗺️ İstanbul Kedi Haritası</div>
+        <button class="replay-btn" id="reset-map-btn" type="button">Haritayı Ortala</button>
+      </div>
+      <div class="feature-card">
+        <div class="filter-bar" id="map-filters">
+          <button class="filter-chip is-active" data-filter="all" type="button">Tümü</button>
+          <button class="filter-chip" data-filter="sahil" type="button">🌊 Sahiller</button>
+          <button class="filter-chip" data-filter="park" type="button">🌳 Parklar</button>
+          <button class="filter-chip" data-filter="sokak" type="button">🏘️ Tarihi Sokaklar</button>
+        </div>
+        <div class="map-layout">
+          <div id="istanbul-cat-map" class="istanbul-cat-map"></div>
+          <div id="map-spot-list" class="map-spot-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BUGÜN HANGİ KEDİSİN? TESTİ -->
+  <section id="quiz-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">🧩 Bugün Hangi Kedisin?</div>
+        <button class="replay-btn" id="restart-quiz-btn" type="button">Yeniden Çöz</button>
+      </div>
+      <div class="page-content">
+        <div class="feature-card quiz-card">
+          <div id="quiz-progress" class="quiz-progress">Soru 1 / 5</div>
+          <div id="quiz-body"></div>
+          <div id="quiz-result" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MİYAV TAHTASI -->
+  <section id="sound-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">🔊 Kedi Dili &amp; Miyav Tahtası</div>
+        <button class="game-nav-btn" data-go-game type="button">🐭 Fare Oyunu</button>
+      </div>
+      <div class="feature-card">
+        <div class="sound-translation-box">
+          <span class="sound-trans-icon">🐾</span>
+          <span id="sound-trans-text">Bir butona basıp kedinin ne demek istediğini dinle!</span>
+        </div>
+        <div id="soundboard-grid" class="soundboard-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KENDİ KEDİNİ TASARLA -->
+  <section id="builder-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">🎨 Kendi Kedini Tasarla</div>
+        <button class="replay-btn" id="random-cat-btn" type="button">🎲 Rastgele Oluştur</button>
+      </div>
+      <div class="feature-card builder-layout">
+        <div class="builder-preview-box">
+          <div id="builder-cat-preview" class="builder-cat-preview"></div>
+          <div class="builder-name-row">
+            <strong id="builder-cat-name">Pamuk</strong>
+            <button id="random-name-btn" class="fav-breed-chip" type="button">İsim Öner</button>
+          </div>
+        </div>
+        <div class="builder-controls">
+          <div class="control-group">
+            <label for="builder-pattern">Desen</label>
+            <select id="builder-pattern">
+              <option value="none">Düz</option>
+              <option value="tabby">Tekir</option>
+              <option value="siamese">Siyam</option>
+              <option value="orangeWhite">Sarman</option>
+              <option value="tuxedo">Smokin</option>
+              <option value="bengal">Bengal</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="builder-body-color">Tüy Rengi</label>
+            <select id="builder-body-color">
+              <option value="#FFFFFF">Beyaz</option>
+              <option value="#F3E3CE">Krem</option>
+              <option value="#F58A38">Turuncu</option>
+              <option value="#818D9D">Gri-Mavi</option>
+              <option value="#9E978E">Boz</option>
+              <option value="#2F3136">Siyah</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="builder-left-eye">Sol Göz</label>
+            <select id="builder-left-eye">
+              <option value="#38BDF8">Mavi</option>
+              <option value="#16A34A">Yeşil</option>
+              <option value="#F59E0B">Kehribar</option>
+              <option value="#2563EB">Safir</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="builder-right-eye">Sağ Göz</label>
+            <select id="builder-right-eye">
+              <option value="#F59E0B">Kehribar</option>
+              <option value="#38BDF8">Mavi</option>
+              <option value="#16A34A">Yeşil</option>
+              <option value="#2563EB">Safir</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="builder-ears">Kulak Tipi</label>
+            <select id="builder-ears">
+              <option value="normal">Normal</option>
+              <option value="tufted">Sivri / Püsküllü</option>
+              <option value="folded">Kıvrık (Scottish)</option>
+            </select>
+          </div>
+          <div class="control-group control-check">
+            <label><input type="checkbox" id="builder-fluffy" /> Kabarık Kuyruk</label>
+            <label><input type="checkbox" id="builder-cheeks" /> Tombul Yanaklar</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BAKIM VE İLK YARDIM REHBERİ -->
+  <section id="care-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">🩺 Kedi Bakımı &amp; İlk Yardım</div>
+        <button class="game-nav-btn" data-go-game type="button">🐭 Fare Oyunu</button>
+      </div>
+      <div class="care-grid">
+        <article class="feature-card care-box care-safe">
+          <h2>✅ Güvenli Gıdalar</h2>
+          <ul>
+            <li>Haşlanmış, tuzsuz ve baharatsız tavuk / hindi eti</li>
+            <li>Kılçıksız haşlanmış balık (haftada 1-2 kez)</li>
+            <li>Pişmiş yumurta (az miktarda)</li>
+            <li>Taze ve temiz içme suyu (her gün yenilenmeli)</li>
+          </ul>
+        </article>
+        <article class="feature-card care-box care-danger">
+          <h2>🚫 Tehlikeli / Yasaklı Gıdalar</h2>
+          <ul>
+            <li>Çikolata, kafein, çay ve şekerli ürünler</li>
+            <li>Soğan, sarımsak, pırasa ve çiğ patates</li>
+            <li>Üzüm, kuru üzüm ve avokado</li>
+            <li>İnek sütü (yetişkin kedilerde sindirim sorunu yapar)</li>
+          </ul>
+        </article>
+        <article class="feature-card care-box">
+          <h2>❄️ Sokak Kedileri İçin İpuçları</h2>
+          <ul>
+            <li>Soğuk havalarda yalıtımlı küçük karton/strafor kedi evi koyabilirsin.</li>
+            <li>Kışın ıslak mama çabuk donar; kuru mama ve ılık su daha iyidir.</li>
+            <li>Arabaların kaputuna binmeden önce hafifçe vurmak hayat kurtarır.</li>
+          </ul>
+        </article>
+        <article class="feature-card care-box">
+          <h2>🚑 Acil Durumlar</h2>
+          <ul>
+            <li>Nefes darlığı, zehirlenme şüphesi veya yüksekten düşmede vakit kaybetmeden veterinere başvurun.</li>
+            <li>Yaralı sokak kedileri için belediye veteriner hattı (İstanbul'da <strong>Alo 153</strong>) aranabilir.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAĞ KENAR ETKİLEŞİMLİ KEDİ KAFASI -->
   <div id="side-cat-widget" class="side-cat-widget" aria-label="Etkileşimli Kedi Kafası">
     <div id="side-cat-bubble" class="side-cat-bubble" hidden>Miyav! 🐾</div>
-
     <div id="side-paw-swipe" class="side-paw-swipe" aria-hidden="true">
       <svg viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 22 Q45 10 74 24" fill="none" stroke="#FF7B54" stroke-width="4" stroke-linecap="round" opacity="0.7" />
-        <path d="M14 42 Q44 30 78 44" fill="none" stroke="#FF7B54" stroke-width="4" stroke-linecap="round" opacity="0.85" />
         <ellipse cx="48" cy="64" rx="22" ry="17" fill="#FFB88C" stroke="#C85A32" stroke-width="2.5" />
         <circle cx="27" cy="43" r="8.5" fill="#FFB88C" stroke="#C85A32" stroke-width="2.2" />
         <circle cx="42" cy="34" r="9" fill="#FFB88C" stroke="#C85A32" stroke-width="2.2" />
@@ -318,55 +387,33 @@
         <circle cx="71" cy="45" r="8.5" fill="#FFB88C" stroke="#C85A32" stroke-width="2.2" />
       </svg>
     </div>
-
-    <button
-      id="side-cat-btn"
-      class="side-cat-btn"
-      type="button"
-      aria-label="Kedi kafasına bas. Tıklayınca miyavlar ve dil çıkarır, üst üste basınca kızar!"
-    >
+    <button id="side-cat-btn" class="side-cat-btn" type="button" aria-label="Kedi kafasına bas">
       <svg class="side-cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
         <polygon points="22,46 28,12 52,32" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" stroke-linejoin="round" />
         <polygon points="27,40 31,20 46,32" fill="#5C4033" />
         <polygon points="68,32 92,12 98,46" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" stroke-linejoin="round" />
         <polygon points="74,32 89,20 93,40" fill="#5C4033" />
-
         <ellipse cx="60" cy="66" rx="42" ry="37" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" />
         <ellipse cx="60" cy="72" rx="25" ry="20" fill="#D9B99B" opacity="0.55" />
-
         <g class="side-eyes">
           <circle cx="44" cy="60" r="6.5" fill="#2563EB" />
           <circle cx="76" cy="60" r="6.5" fill="#2563EB" />
           <circle cx="45.8" cy="58" r="2.2" fill="#FFFFFF" />
           <circle cx="77.8" cy="58" r="2.2" fill="#FFFFFF" />
         </g>
-
         <g class="side-angry-brows">
           <path d="M35 48 L52 54" stroke="#5C2B29" stroke-width="4" stroke-linecap="round" />
           <path d="M85 48 L68 54" stroke="#5C2B29" stroke-width="4" stroke-linecap="round" />
         </g>
-
         <polygon points="55,69 65,69 60,75" fill="#FF8FA3" stroke="#9E475A" stroke-width="1.5" stroke-linejoin="round" />
-
-        <path
-          class="side-cat-tongue"
-          d="M56 79 Q60 93 64 79 Z"
-          fill="#FF758F"
-          stroke="#C93B5B"
-          stroke-width="2"
-          stroke-linejoin="round"
-        />
-
+        <path class="side-cat-tongue" d="M56 79 Q60 93 64 79 Z" fill="#FF758F" stroke="#C93B5B" stroke-width="2" stroke-linejoin="round" />
         <path d="M52 77 Q56 81 60 77 Q64 81 68 77" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
-
-        <path d="M22 67 L38 69 M22 74 L38 73" stroke="#6E5240" stroke-width="2" stroke-linecap="round" />
-        <path d="M98 67 L82 69 M98 74 L82 73" stroke="#6E5240" stroke-width="2" stroke-linecap="round" />
       </svg>
     </button>
   </div>
 
-  <!-- Mini Oyun Ekranı -->
-  <section id="mini-game-view" class="mini-game-view" hidden aria-label="Fare Yakalama Mini Oyunu">
+  <!-- MİNİ OYUN EKRANI -->
+  <section id="mini-game-view" class="mini-game-view" hidden>
     <div class="game-sky-bg" aria-hidden="true">
       <div class="game-sun"></div>
       <div class="game-cloud game-cloud-1"></div>
@@ -374,54 +421,34 @@
       <div class="game-cloud game-cloud-3"></div>
       <div class="game-horizon-hills"></div>
     </div>
-
     <div class="game-hud">
-      <button id="back-to-catalog-btn" class="game-back-btn" type="button">
-        ← Kataloğa Dön
-      </button>
-
-      <div class="energy-hud" aria-label="Kedi enerjisi">
+      <button id="back-to-catalog-btn" class="game-back-btn" type="button">← Kataloğa Dön</button>
+      <div class="energy-hud">
         <span id="energy-label" class="energy-label">⚡ Enerji: %100</span>
-        <div class="energy-track">
-          <div id="energy-fill" class="energy-fill"></div>
-        </div>
+        <div class="energy-track"><div id="energy-fill" class="energy-fill"></div></div>
       </div>
-
-      <div class="score-badge" aria-live="polite">
+      <div class="score-badge">
         <span class="level-pill">Seviye <strong id="level-counter">1</strong>/12</span>
         <span class="breed-pill" id="active-breed-label">Van Kedisi</span>
         <span class="catch-pill">🐭 Yakalanan: <strong id="catch-counter">0</strong></span>
       </div>
     </div>
-
     <div id="game-arena" class="game-arena">
       <div class="arena-decor" aria-hidden="true">
-        <div class="grass-tuft tuft-1"></div>
-        <div class="grass-tuft tuft-2"></div>
-        <div class="grass-tuft tuft-3"></div>
-        <div class="grass-tuft tuft-4"></div>
-        <div class="grass-tuft tuft-5"></div>
-        <div class="grass-tuft tuft-6"></div>
-
-        <span class="meadow-flower flower-1">🌼</span>
-        <span class="meadow-flower flower-2">🌸</span>
-        <span class="meadow-flower flower-3">🌼</span>
-        <span class="meadow-flower flower-4">🌺</span>
-        <span class="meadow-flower flower-5">🍄</span>
-        <span class="meadow-flower flower-6">🍀</span>
-
-        <div class="meadow-pebble pebble-1"></div>
-        <div class="meadow-pebble pebble-2"></div>
-        <div class="meadow-pebble pebble-3"></div>
+        <div class="grass-tuft tuft-1"></div><div class="grass-tuft tuft-2"></div>
+        <div class="grass-tuft tuft-3"></div><div class="grass-tuft tuft-4"></div>
+        <div class="grass-tuft tuft-5"></div><div class="grass-tuft tuft-6"></div>
+        <span class="meadow-flower flower-1">🌼</span><span class="meadow-flower flower-2">🌸</span>
+        <span class="meadow-flower flower-3">🌼</span><span class="meadow-flower flower-4">🌺</span>
+        <span class="meadow-flower flower-5">🍄</span><span class="meadow-flower flower-6">🍀</span>
+        <div class="meadow-pebble pebble-1"></div><div class="meadow-pebble pebble-2"></div><div class="meadow-pebble pebble-3"></div>
       </div>
-
-      <div id="player-cat" class="player-cat" aria-label="Oyuncu kedisi">
+      <div id="player-cat" class="player-cat">
         <div id="level-up-toast" class="level-up-toast" hidden></div>
         <div id="player-cat-flip" class="player-cat-flip"></div>
         <span id="sleep-zzz" class="sleep-zzz" hidden>Zzz...</span>
       </div>
-
-      <div id="game-mouse" class="game-mouse" aria-label="Kaçan fare">
+      <div id="game-mouse" class="game-mouse">
         <div id="game-mouse-flip" class="game-mouse-flip">
           <svg class="mouse-svg" viewBox="0 0 80 54" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="40" cy="45" rx="22" ry="4.5" fill="rgba(60, 45, 35, 0.16)" />
@@ -431,45 +458,35 @@
             <circle cx="50" cy="21" r="3.5" fill="#F9A8D4" />
             <circle cx="57" cy="28" r="2.2" fill="#1F2937" />
             <circle cx="65" cy="32" r="2.5" fill="#F472B6" />
-            <path d="M62 30 L71 28 M62 34 L71 36" stroke="#4B5563" stroke-width="1.2" stroke-linecap="round" />
           </svg>
         </div>
       </div>
-
       <div id="game-over-overlay" class="game-over-overlay" hidden>
         <div class="game-over-card">
           <span class="game-over-icon">😴🐾</span>
           <h2>Kedi Çok Yoruldu ve Uyudu!</h2>
-          <p id="game-over-summary">
-            Seviye 1 (Van Kedisi) olarak toplam <strong>0</strong> fare yakaladın.
-          </p>
+          <p id="game-over-summary">Seviye 1 (Van Kedisi) olarak toplam <strong>0</strong> fare yakaladın.</p>
           <div class="game-over-buttons">
-            <button id="restart-game-btn" class="replay-btn" type="button">
-              Tekrar Oyna
-            </button>
-            <button id="game-over-back-btn" class="game-back-btn" type="button">
-              Kataloğa Dön
-            </button>
+            <button id="restart-game-btn" class="replay-btn" type="button">Tekrar Oyna</button>
+            <button id="game-over-back-btn" class="game-back-btn" type="button">Kataloğa Dön</button>
           </div>
         </div>
       </div>
     </div>
-
     <div class="game-controls-bar">
-      <p class="controls-hint">
-        <strong>Yön Tuşları (↑ ↓ ← →)</strong> veya <strong>W A S D</strong> ile oyna. Her fare yakalayışta seviye atlar ve katalogdaki sıradaki kedi türüne dönüşürsün!
-      </p>
-      <div class="touch-dpad" aria-label="Dokunmatik yön tuşları">
-        <button type="button" class="dpad-btn" data-dir="up" aria-label="Yukarı">↑</button>
+      <p class="controls-hint"><strong>Yön Tuşları</strong> veya <strong>W A S D</strong> ile oyna.</p>
+      <div class="touch-dpad">
+        <button type="button" class="dpad-btn" data-dir="up">↑</button>
         <div class="dpad-middle">
-          <button type="button" class="dpad-btn" data-dir="left" aria-label="Sol">←</button>
-          <button type="button" class="dpad-btn" data-dir="down" aria-label="Aşağı">↓</button>
-          <button type="button" class="dpad-btn" data-dir="right" aria-label="Sağ">→</button>
+          <button type="button" class="dpad-btn" data-dir="left">←</button>
+          <button type="button" class="dpad-btn" data-dir="down">↓</button>
+          <button type="button" class="dpad-btn" data-dir="right">→</button>
         </div>
       </div>
     </div>
   </section>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
