@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- KIRMIZI LAZER İMLECİ -->
+  <div id="laser-dot" class="laser-dot" hidden aria-hidden="true"></div>
+
   <section id="intro-gate" class="intro-gate" aria-label="Hoş geldiniz ekranı">
     <div class="sky-decor" aria-hidden="true">
       <div class="sun"></div>
@@ -129,12 +132,20 @@
 
   <!-- ANA SİTE -->
   <main id="main-site" class="main-site" hidden>
+    <!-- ZENGİNLEŞTİRİLMİŞ ARKA PLAN -->
     <div class="catalog-bg-shapes" aria-hidden="true">
+      <div class="bg-dots"></div>
       <div class="bg-blob bg-blob-1"></div>
       <div class="bg-blob bg-blob-2"></div>
       <div class="bg-blob bg-blob-3"></div>
       <div class="bg-ring bg-ring-1"></div>
       <div class="bg-ring bg-ring-2"></div>
+      <span class="bg-float bg-float-1">🐾</span>
+      <span class="bg-float bg-float-2">🐟</span>
+      <span class="bg-float bg-float-3">✨</span>
+      <span class="bg-float bg-float-4">🐾</span>
+      <span class="bg-float bg-float-5">🧶</span>
+      <span class="bg-float bg-float-6">💛</span>
     </div>
 
     <header class="site-header">
@@ -142,6 +153,9 @@
 
       <nav class="nav-center-dock" aria-label="Ana bölümler">
         <button id="open-map-btn" class="dock-link" type="button">🗺️ Harita</button>
+        <button id="open-events-btn" class="dock-link" type="button">🎟️ Etkinlik</button>
+        <button id="open-bowl-btn" class="dock-link" type="button">🥛 Kase</button>
+        <button id="open-box-btn" class="dock-link" type="button">📦 Kutu</button>
         <button id="open-quiz-btn" class="dock-link" type="button">🧩 Test</button>
         <button id="open-builder-btn" class="dock-link" type="button">🎨 Tasarla</button>
         <button id="open-care-btn" class="dock-link" type="button">🩺 Bakım</button>
@@ -149,7 +163,8 @@
       </nav>
 
       <div class="header-right-tools">
-        <button id="open-profile-btn" class="tool-btn tool-profile" type="button">👤 Bilgilerim</button>
+        <button id="laser-toggle-btn" class="tool-btn tool-laser" type="button" title="Kırmızı Lazer Modu">🔴 Lazer</button>
+        <button id="open-profile-btn" class="tool-btn tool-profile" type="button">👤</button>
         <button id="theme-toggle-btn" class="tool-btn tool-icon" type="button" title="Gece / Gündüz Modu" aria-label="Gece / Gündüz Modu">🌙</button>
         <button id="replay-intro-btn" class="tool-btn tool-icon" type="button" title="Girişi Tekrar İzle" aria-label="Girişi Tekrar İzle">↺</button>
       </div>
@@ -159,7 +174,7 @@
       <div class="breeds-intro">
         <span class="badge">🐾 Kedi Dünyası</span>
         <h1>Kedi Irkları ve Özellikleri</h1>
-        <p>Farklı kedi ırklarının karakteristik çizimlerini, tüy yapılarını ve huy özelliklerini aşağıda sırayla inceleyebilirsin.</p>
+        <p>Farklı kedi ırklarını incele; üst menüden <strong>🔴 Lazer</strong> modunu açarsan tüm kedilerin gözleri seni takip eder!</p>
       </div>
       <div id="breeds-list" class="breeds-list"></div>
     </section>
@@ -224,7 +239,93 @@
     </div>
   </section>
 
-  <!-- 3. BUGÜN HANGİ KEDİSİN? TESTİ -->
+  <!-- 3. KEDİ ETKİNLİKLERİ & BİLET FİYATLARI -->
+  <section id="events-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">🎟️ Kedi Etkinlikleri &amp; Bilet Fiyatları</div>
+        <button class="dock-link dock-link-game" data-go-game type="button">🐭 Oyun</button>
+      </div>
+      <div class="feature-card">
+        <div class="filter-bar" id="events-filters">
+          <button class="filter-chip is-active" data-efilter="all" type="button">Tümü</button>
+          <button class="filter-chip" data-efilter="free" type="button">🎁 Ücretsiz</button>
+          <button class="filter-chip" data-efilter="workshop" type="button">🎨 Atölye</button>
+          <button class="filter-chip" data-efilter="exhibit" type="button">🖼️ Sergi &amp; Kafe</button>
+        </div>
+        <p class="events-note">Not: Fiyatlar bilgilendirme amaçlı güncel yaklaşık aralıklardır; etkinliğe gitmeden önce mekan duyurularını kontrol etmek iyi olur.</p>
+        <div id="events-grid" class="events-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. İNTERAKTİF MAMA / SÜT KASESİ -->
+  <section id="bowl-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">🥛 İnteraktif Süt / Mama Kasesi</div>
+        <button class="replay-btn" id="empty-bowl-btn" type="button">Kaseyi Boşalt</button>
+      </div>
+      <div class="page-content">
+        <div class="feature-card bowl-card">
+          <div class="bowl-mode-switch">
+            <button class="filter-chip is-active" data-bmode="milk" type="button">🥛 Süt Doldur</button>
+            <button class="filter-chip" data-bmode="food" type="button">🍲 Kuru Mama Doldur</button>
+          </div>
+          <div id="bowl-status" class="bowl-status">Butona basılı tut ve kaseyi tam %100 doldur (taşırırsan kedi kızar! 😾)</div>
+
+          <div class="bowl-stage">
+            <div id="pour-stream" class="pour-stream" aria-hidden="true"></div>
+            <div class="bowl-visual">
+              <div id="bowl-liquid" class="bowl-liquid"></div>
+              <div class="bowl-rim"></div>
+              <div class="bowl-front">
+                <span id="bowl-percent">0%</span>
+              </div>
+            </div>
+            <div id="bowl-cat-mood" class="bowl-cat-mood">😺</div>
+          </div>
+
+          <button id="pour-hold-btn" class="pour-hold-btn" type="button">Basılı Tut ve Doldur ⬇️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SÜRPRİZ KEDİ KUTUSU -->
+  <section id="box-page-view" class="page-view" hidden>
+    <div class="page-shell">
+      <div class="page-hud">
+        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
+        <div class="page-hud-title">📦 Sürpriz Kedi Kutusu</div>
+        <button class="replay-btn" id="reset-box-btn" type="button">Kutuyu Kapat</button>
+      </div>
+      <div class="page-content">
+        <div class="feature-card box-card">
+          <p class="box-subtitle">Kediler kutulara bayılır! Aşağıdaki kutuya tıkla ve içindeki kediden günün sözünü / alıntısını al.</p>
+
+          <button id="mystery-box-btn" class="mystery-box-stage" type="button" aria-label="Sürpriz kedi kutusunu aç">
+            <div class="box-pop-cat" id="box-pop-cat">
+              <span class="box-cat-emoji">🐱</span>
+            </div>
+            <div class="box-lid"></div>
+            <div class="box-body">
+              <span>📦 KEDİ</span>
+            </div>
+          </button>
+
+          <div id="box-quote-panel" class="box-quote-panel" hidden>
+            <p id="box-quote-text" class="box-quote-text"></p>
+            <span id="box-quote-author" class="box-quote-author"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BUGÜN HANGİ KEDİSİN? TESTİ -->
   <section id="quiz-page-view" class="page-view" hidden>
     <div class="page-shell">
       <div class="page-hud">
@@ -242,7 +343,7 @@
     </div>
   </section>
 
-  <!-- 4. KENDİ KEDİNİ TASARLA -->
+  <!-- 7. KENDİ KEDİNİ TASARLA -->
   <section id="builder-page-view" class="page-view" hidden>
     <div class="page-shell">
       <div class="page-hud">
@@ -316,7 +417,7 @@
     </div>
   </section>
 
-  <!-- 5. BAKIM VE İLK YARDIM REHBERİ -->
+  <!-- 8. BAKIM VE İLK YARDIM REHBERİ -->
   <section id="care-page-view" class="page-view" hidden>
     <div class="page-shell">
       <div class="page-hud">
@@ -383,10 +484,10 @@
         <ellipse cx="60" cy="66" rx="42" ry="37" fill="#F3E3CE" stroke="#7A5A46" stroke-width="3" />
         <ellipse cx="60" cy="72" rx="25" ry="20" fill="#D9B99B" opacity="0.55" />
         <g class="side-eyes">
-          <circle cx="44" cy="60" r="6.5" fill="#2563EB" />
-          <circle cx="76" cy="60" r="6.5" fill="#2563EB" />
-          <circle cx="45.8" cy="58" r="2.2" fill="#FFFFFF" />
-          <circle cx="77.8" cy="58" r="2.2" fill="#FFFFFF" />
+          <circle class="eye-track" data-cx="44" data-cy="60" data-max="3" cx="44" cy="60" r="6.5" fill="#2563EB" />
+          <circle class="eye-track" data-cx="76" data-cy="60" data-max="3" cx="76" cy="60" r="6.5" fill="#2563EB" />
+          <circle class="eye-track" data-cx="45.8" data-cy="58" data-max="3" cx="45.8" cy="58" r="2.2" fill="#FFFFFF" />
+          <circle class="eye-track" data-cx="77.8" data-cy="58" data-max="3" cx="77.8" cy="58" r="2.2" fill="#FFFFFF" />
         </g>
         <g class="side-angry-brows">
           <path d="M35 48 L52 54" stroke="#5C2B29" stroke-width="4" stroke-linecap="round" />
@@ -403,9 +504,6 @@
   <section id="mini-game-view" class="mini-game-view" hidden>
     <div class="game-sky-bg" aria-hidden="true">
       <div class="game-sun"></div>
-      <div class="game-cloud game-cloud-1"></div>
-      <div class="game-cloud game-cloud-2"></div>
-      <div class="game-cloud game-cloud-3"></div>
       <div class="game-horizon-hills"></div>
     </div>
     <div class="game-hud">
@@ -422,13 +520,9 @@
     </div>
     <div id="game-arena" class="game-arena">
       <div class="arena-decor" aria-hidden="true">
-        <div class="grass-tuft tuft-1"></div><div class="grass-tuft tuft-2"></div>
-        <div class="grass-tuft tuft-3"></div><div class="grass-tuft tuft-4"></div>
-        <div class="grass-tuft tuft-5"></div><div class="grass-tuft tuft-6"></div>
         <span class="meadow-flower flower-1">🌼</span><span class="meadow-flower flower-2">🌸</span>
         <span class="meadow-flower flower-3">🌼</span><span class="meadow-flower flower-4">🌺</span>
         <span class="meadow-flower flower-5">🍄</span><span class="meadow-flower flower-6">🍀</span>
-        <div class="meadow-pebble pebble-1"></div><div class="meadow-pebble pebble-2"></div><div class="meadow-pebble pebble-3"></div>
       </div>
       <div id="player-cat" class="player-cat">
         <div id="level-up-toast" class="level-up-toast" hidden></div>
@@ -452,7 +546,7 @@
         <div class="game-over-card">
           <span class="game-over-icon">😴🐾</span>
           <h2>Kedi Çok Yoruldu ve Uyudu!</h2>
-          <p id="game-over-summary">Seviye 1 (Van Kedisi) olarak toplam <strong>0</strong> fare yakaladın.</p>
+          <p id="game-over-summary">Toplam <strong>0</strong> fare yakaladın.</p>
           <div class="game-over-buttons">
             <button id="restart-game-btn" class="replay-btn" type="button">Tekrar Oyna</button>
             <button id="game-over-back-btn" class="game-back-btn" type="button">Kataloğa Dön</button>

@@ -13,20 +13,28 @@
 
   const profilePageView = document.getElementById("profile-page-view");
   const mapPageView = document.getElementById("map-page-view");
+  const eventsPageView = document.getElementById("events-page-view");
+  const bowlPageView = document.getElementById("bowl-page-view");
+  const boxPageView = document.getElementById("box-page-view");
   const quizPageView = document.getElementById("quiz-page-view");
   const builderPageView = document.getElementById("builder-page-view");
   const carePageView = document.getElementById("care-page-view");
   const miniGameView = document.getElementById("mini-game-view");
 
-  const ALL_OVERLAY_VIEWS = [mainSite, profilePageView, mapPageView, quizPageView, builderPageView, carePageView, miniGameView];
+  const ALL_OVERLAY_VIEWS = [mainSite, profilePageView, mapPageView, eventsPageView, bowlPageView, boxPageView, quizPageView, builderPageView, carePageView, miniGameView];
 
   const openProfileBtn = document.getElementById("open-profile-btn");
   const openMapBtn = document.getElementById("open-map-btn");
+  const openEventsBtn = document.getElementById("open-events-btn");
+  const openBowlBtn = document.getElementById("open-bowl-btn");
+  const openBoxBtn = document.getElementById("open-box-btn");
   const openQuizBtn = document.getElementById("open-quiz-btn");
   const openBuilderBtn = document.getElementById("open-builder-btn");
   const openCareBtn = document.getElementById("open-care-btn");
   const openGameBtn = document.getElementById("open-game-btn");
   const themeToggleBtn = document.getElementById("theme-toggle-btn");
+  const laserToggleBtn = document.getElementById("laser-toggle-btn");
+  const laserDotEl = document.getElementById("laser-dot");
   const jumpSiameseBtn = document.getElementById("jump-siamese-btn");
 
   const sideCatWidget = document.getElementById("side-cat-widget");
@@ -42,7 +50,6 @@
   const levelUpToastEl = document.getElementById("level-up-toast");
   const sleepZzzEl = document.getElementById("sleep-zzz");
   const gameMouseEl = document.getElementById("game-mouse");
-  const gameMouseFlipEl = document.getElementById("game-mouse-flip");
   const levelCounterEl = document.getElementById("level-counter");
   const activeBreedLabelEl = document.getElementById("active-breed-label");
   const catchCounterEl = document.getElementById("catch-counter");
@@ -78,14 +85,53 @@
 
   let cats = [], lastFrameTime = 0, isSiteUnlocked = false, transitionTimers = [], isCloudTransitioning = false;
   let dragState = { active: false, pointerId: null, offsetX: 0, offsetY: 0, hoveredCat: null };
+  let laserModeActive = false;
+
+  // LAZER MODU (TÜM KEDİLERİN GÖZLERİ TAKİP EDER)
+  laserToggleBtn?.addEventListener("click", () => {
+    laserModeActive = !laserModeActive;
+    document.body.classList.toggle("laser-mode", laserModeActive);
+    laserToggleBtn.classList.toggle("is-active", laserModeActive);
+    if (laserDotEl) laserDotEl.hidden = !laserModeActive;
+    showSideBubble(laserModeActive ? "Lazer mi o?! Nereye gidiyor! 🔴" : "Oh, lazer gitti...", false);
+    if (!laserModeActive) {
+      document.querySelectorAll(".eye-track").forEach((eye) => {
+        eye.setAttribute("cx", eye.dataset.cx);
+        eye.setAttribute("cy", eye.dataset.cy);
+      });
+    }
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!laserModeActive) return;
+    if (laserDotEl) {
+      laserDotEl.style.left = `${e.clientX}px`;
+      laserDotEl.style.top = `${e.clientY}px`;
+    }
+    const eyes = document.querySelectorAll(".eye-track");
+    eyes.forEach((eye) => {
+      const rect = eye.getBoundingClientRect();
+      if (!rect.width && !rect.height) return;
+      const ex = rect.left + rect.width / 2;
+      const ey = rect.top + rect.height / 2;
+      const dx = e.clientX - ex;
+      const dy = e.clientY - ey;
+      const dist = Math.hypot(dx, dy) || 1;
+      const maxMove = Number(eye.dataset.max || 2.2);
+      const scale = Math.min(maxMove, dist / 28) / dist;
+      const baseCx = Number(eye.dataset.cx);
+      const baseCy = Number(eye.dataset.cy);
+      eye.setAttribute("cx", (baseCx + dx * scale).toFixed(2));
+      eye.setAttribute("cy", (baseCy + dy * scale).toFixed(2));
+    });
+  });
 
   function showOnlyView(targetView) {
     for (const view of ALL_OVERLAY_VIEWS) { if (view) view.hidden = view !== targetView; }
   }
 
   function navigateWithClouds(targetView, paw, message, onAfterOpen) {
-    stopMiniGame();
-    clearTransitionTimers();
+    stopMiniGame(); clearTransitionTimers();
     runCloudTransition({
       paw, message, initialDelay: 0,
       onMidpoint: () => { showOnlyView(targetView); if (targetView) targetView.scrollTop = 0; if (onAfterOpen) onAfterOpen(); },
@@ -95,28 +141,158 @@
   document.querySelectorAll("[data-go-catalog]").forEach((btn) => btn.addEventListener("click", () => navigateWithClouds(mainSite, "🐾", "Kedi Irkları Kataloğuna dönülüyor...")));
   document.querySelectorAll("[data-go-game]").forEach((btn) => btn.addEventListener("click", openMiniGameWithClouds));
 
-  if (openProfileBtn) openProfileBtn.addEventListener("click", () => navigateWithClouds(profilePageView, "👤", "Bilgilerim sayfası açılıyor..."));
-  if (openMapBtn) openMapBtn.addEventListener("click", () => navigateWithClouds(mapPageView, "🗺️", "İstanbul Kedi Haritası açılıyor...", initIstanbulMap));
-  if (openQuizBtn) openQuizBtn.addEventListener("click", () => navigateWithClouds(quizPageView, "🧩", "Hangi Kedisin testi başlıyor...", renderQuizStep));
-  if (openBuilderBtn) openBuilderBtn.addEventListener("click", () => navigateWithClouds(builderPageView, "🎨", "Kedi Tasarım Atölyesi açılıyor...", renderBuilderCat));
-  if (openCareBtn) openCareBtn.addEventListener("click", () => navigateWithClouds(carePageView, "🩺", "Kedi Bakımı Rehberi açılıyor..."));
+  openProfileBtn?.addEventListener("click", () => navigateWithClouds(profilePageView, "👤", "Bilgilerim sayfası açılıyor..."));
+  openMapBtn?.addEventListener("click", () => navigateWithClouds(mapPageView, "🗺️", "İstanbul Kedi Haritası açılıyor...", initIstanbulMap));
+  openEventsBtn?.addEventListener("click", () => navigateWithClouds(eventsPageView, "🎟️", "Etkinlikler ve bilet fiyatları yükleniyor...", renderEvents));
+  openBowlBtn?.addEventListener("click", () => navigateWithClouds(bowlPageView, "🥛", "Mama ve süt kasesi hazırlanıyor..."));
+  openBoxBtn?.addEventListener("click", () => navigateWithClouds(boxPageView, "📦", "Sürpriz kedi kutusu geliyor..."));
+  openQuizBtn?.addEventListener("click", () => navigateWithClouds(quizPageView, "🧩", "Hangi Kedisin testi başlıyor...", renderQuizStep));
+  openBuilderBtn?.addEventListener("click", () => navigateWithClouds(builderPageView, "🎨", "Kedi Tasarım Atölyesi açılıyor...", renderBuilderCat));
+  openCareBtn?.addEventListener("click", () => navigateWithClouds(carePageView, "🩺", "Kedi Bakımı Rehberi açılıyor..."));
 
-  if (jumpSiameseBtn) {
-    jumpSiameseBtn.addEventListener("click", () => {
-      navigateWithClouds(mainSite, "🩵", "Siyam Kedisi kartına gidiliyor...", () => {
-        setTimeout(() => { const el = document.getElementById("breed-siyam-kedisi"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 120);
-        playMeowSound(false);
-      });
+  jumpSiameseBtn?.addEventListener("click", () => {
+    navigateWithClouds(mainSite, "🩵", "Siyam Kedisi kartına gidiliyor...", () => {
+      setTimeout(() => document.getElementById("breed-siyam-kedisi")?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+      playMeowSound(false);
+    });
+  });
+
+  themeToggleBtn?.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark-mode");
+    themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
+    showSideBubble(isDark ? "Uyku vakti mi? Gözlerim parlıyor! 🌙" : "Günaydın! Güneş çıktı! ☀️", false);
+  });
+
+  // 1) ETKİNLİKLER & BİLET FİYATLARI
+  const CAT_EVENTS = [
+    { title: "Kedi Temalı Seramik & Kupa Boyama", type: "workshop", place: "Kadıköy Moda Atölye", date: "Hafta sonu seansları", student: "250 TL", full: "350 TL", free: false },
+    { title: "Sokak Kedileri İçin Ev Yapım Atölyesi", type: "free", place: "Maçka Parkı Buluşma Alanı", date: "Aylık gönüllü etkinlik", student: "Ücretsiz", full: "Ücretsiz", free: true },
+    { title: "Kedi Fotoğrafları Sergisi: Şehrin Patileri", type: "exhibit", place: "Beyoğlu Galata Sanat Evi", date: "Salı – Pazar", student: "80 TL", full: "150 TL", free: false },
+    { title: "Miyav Kafe Tanışma & Oyun Saati", type: "exhibit", place: "Beşiktaş Çarşı", date: "Her gün 11:00–21:00", student: "120 TL (İçecek dahil)", full: "180 TL (İçecek dahil)", free: false },
+    { title: "Kedi Sahiplendirme & Sağlık Günü", type: "free", place: "Gülhane Parkı Etkinlik Alanı", date: "Pazar günleri", student: "Ücretsiz", full: "Ücretsiz", free: true },
+    { title: "Kedi Çizim & Suluboya İllüstrasyon", type: "workshop", place: "Cihangir Tasarım Stüdyosu", date: "Cumartesi 14:00", student: "220 TL", full: "320 TL", free: false },
+  ];
+  let activeEventFilter = "all";
+
+  function renderEvents() {
+    const grid = document.getElementById("events-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    const list = activeEventFilter === "all" ? CAT_EVENTS : CAT_EVENTS.filter((ev) => ev.type === activeEventFilter);
+    list.forEach((ev) => {
+      const card = document.createElement("article");
+      card.className = "event-card";
+      card.innerHTML = `
+        <div class="event-card-top">
+          <span class="event-badge">${ev.date}</span>
+        </div>
+        <h3>${ev.title}</h3>
+        <p class="event-place">📍 ${ev.place}</p>
+        <div class="event-prices">
+          ${ev.free ? `<span class="price-pill price-pill-free">🎁 Giriş: Ücretsiz</span>` : `
+            <span class="price-pill">🎓 Öğrenci: ${ev.student}</span>
+            <span class="price-pill price-pill-full">🎫 Tam: ${ev.full}</span>
+          `}
+        </div>
+      `;
+      grid.appendChild(card);
     });
   }
 
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark-mode");
-      themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
-      showSideBubble(isDark ? "Uyku vakti mi? Gözlerim parlıyor! 🌙" : "Günaydın! Güneş çıktı! ☀️", false);
+  document.querySelectorAll("#events-filters .filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#events-filters .filter-chip").forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      activeEventFilter = chip.dataset.efilter || "all";
+      renderEvents();
     });
+  });
+
+  // 2) İNTERAKTİF MAMA / SÜT KASESİ
+  let bowlLevel = 0, bowlMode = "milk", pourInterval = null;
+  const bowlLiquid = document.getElementById("bowl-liquid");
+  const bowlPercent = document.getElementById("bowl-percent");
+  const bowlStatus = document.getElementById("bowl-status");
+  const bowlMood = document.getElementById("bowl-cat-mood");
+  const pourStream = document.getElementById("pour-stream");
+  const pourHoldBtn = document.getElementById("pour-hold-btn");
+
+  function updateBowlUI() {
+    if (bowlLiquid) bowlLiquid.style.height = `${Math.min(100, bowlLevel)}%`;
+    if (bowlPercent) bowlPercent.textContent = `${Math.min(100, Math.round(bowlLevel))}%`;
   }
+
+  function stopPouring() {
+    if (pourInterval) { clearInterval(pourInterval); pourInterval = null; }
+    pourStream?.classList.remove("is-pouring");
+  }
+
+  function startPouring() {
+    if (pourInterval) return;
+    pourStream?.classList.add("is-pouring");
+    pourInterval = setInterval(() => {
+      bowlLevel += 2.2;
+      updateBowlUI();
+      if (bowlLevel >= 96 && bowlLevel <= 102) {
+        if (bowlMood) bowlMood.textContent = "😻";
+        if (bowlStatus) bowlStatus.textContent = "Mükemmel! Tam kıvamında doldu, mırıl mırıl...";
+      } else if (bowlLevel > 105) {
+        stopPouring();
+        bowlLevel = 100;
+        updateBowlUI();
+        if (bowlMood) bowlMood.textContent = "😾";
+        if (bowlStatus) bowlStatus.textContent = "Eyvah taşırdın! Kedi kızdı ve pati atıyor! 🐾";
+        playMeowSound(true);
+      }
+    }, 55);
+  }
+
+  pourHoldBtn?.addEventListener("pointerdown", (e) => { e.preventDefault(); startPouring(); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => pourHoldBtn?.addEventListener(ev, stopPouring));
+
+  document.getElementById("empty-bowl-btn")?.addEventListener("click", () => {
+    stopPouring(); bowlLevel = 0; updateBowlUI();
+    if (bowlMood) bowlMood.textContent = "😺";
+    if (bowlStatus) bowlStatus.textContent = "Kase tertemiz! Yeniden doldurabilirsin.";
+  });
+
+  document.querySelectorAll("[data-bmode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-bmode]").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      bowlMode = btn.dataset.bmode;
+      bowlLiquid?.classList.toggle("is-food", bowlMode === "food");
+      pourStream?.classList.toggle("is-food", bowlMode === "food");
+    });
+  });
+
+  // 3) SÜRPRİZ KEDİ KUTUSU
+  const CAT_QUOTES = [
+    { text: "Kedilerle geçirilen zaman asla boşa harcanmış değildir.", author: "— Sigmund Freud" },
+    { text: "Bir kedinin güvenini kazanmak, dünyanın en güzel ödüllerinden biridir.", author: "— Kedi Atasözü" },
+    { text: "Mırıldayan bir kedi varken, hiçbir oda gerçekten sessiz ve soğuk değildir.", author: "— Günün Pati Notu" },
+    { text: "Bugün kendine biraz nazik ol; bir kedi gibi esne, dinlen ve güneşin tadını çıkar.", author: "— Kutudaki Siyam" },
+    { text: "Küçük mutluluklar bazen sadece yumuşak bir pati ve sıcak bir kahvedir.", author: "— Kedi Felsefesi" },
+    { text: "En küçük kedi bile bir sanat eseridir.", author: "— Leonardo da Vinci" },
+  ];
+  const mysteryBoxBtn = document.getElementById("mystery-box-btn");
+  const boxQuotePanel = document.getElementById("box-quote-panel");
+  const boxQuoteText = document.getElementById("box-quote-text");
+  const boxQuoteAuthor = document.getElementById("box-quote-author");
+
+  mysteryBoxBtn?.addEventListener("click", () => {
+    mysteryBoxBtn.classList.add("is-open");
+    const q = CAT_QUOTES[Math.floor(Math.random() * CAT_QUOTES.length)];
+    if (boxQuoteText) boxQuoteText.textContent = `"${q.text}"`;
+    if (boxQuoteAuthor) boxQuoteAuthor.textContent = q.author;
+    if (boxQuotePanel) boxQuotePanel.hidden = false;
+    playMeowSound(false);
+    spawnHeartsAround(mysteryBoxBtn);
+  });
+  document.getElementById("reset-box-btn")?.addEventListener("click", () => {
+    mysteryBoxBtn?.classList.remove("is-open");
+    if (boxQuotePanel) boxQuotePanel.hidden = true;
+  });
 
   // İstanbul Kedi Haritası
   const ISTANBUL_CAT_SPOTS = [
@@ -129,7 +305,6 @@
     { name: "Kuzguncuk (Üsküdar)", category: "sokak", lat: 41.0355, lng: 29.0314, tag: "Renkli Evlerin Kedileri", note: "Ahşap evlerin merdivenlerinde sevgi dolu kediler var." },
     { name: "Florya Atatürk Ormanı", category: "park", lat: 40.9806, lng: 28.7955, tag: "Doğa Severler", note: "Yürüyüş yapanlardan mama bekleyen uysal sokak kedileri." },
   ];
-
   let leafletMap = null, mapMarkersLayer = null, activeMapFilter = "all";
 
   function renderMapSpots() {
@@ -171,9 +346,7 @@
       renderMapSpots();
     });
   });
-
-  const resetMapBtn = document.getElementById("reset-map-btn");
-  if (resetMapBtn) resetMapBtn.addEventListener("click", () => { if (leafletMap) leafletMap.setView([41.015, 28.99], 12); });
+  document.getElementById("reset-map-btn")?.addEventListener("click", () => { if (leafletMap) leafletMap.setView([41.015, 28.99], 12); });
 
   // Kişilik Testi
   const QUIZ_QUESTIONS = [
@@ -227,7 +400,6 @@
       fluffy: builderInputs.fluffy.checked, cheeks: builderInputs.cheeks.checked,
     });
   }
-
   Object.values(builderInputs).forEach((el) => el?.addEventListener("change", renderBuilderCat));
   document.getElementById("random-name-btn")?.addEventListener("click", () => { const n = document.getElementById("builder-cat-name"); if (n) n.textContent = CAT_NAMES[Math.floor(Math.random() * CAT_NAMES.length)]; });
   document.getElementById("random-cat-btn")?.addEventListener("click", () => {
@@ -275,7 +447,7 @@
     } else { playMeowSound(false); showSideBubble("Miyav! 👅🐾", false); }
   });
 
-  // SVG Kedi Çizim
+  // SVG Kedi Çizim (Lazer için eye-track sınıflı)
   function buildCatPatterns(b) {
     if (b.pattern === "orangeWhite") return `<path d="M54 55 Q72 60 88 56 L86 71 Q68 74 52 70 Z" fill="${b.belly}" /><ellipse cx="97" cy="49" rx="10" ry="7" fill="${b.belly}" />`;
     if (b.pattern === "tabby") return `<path d="M52 57 Q70 62 86 58 L84 71 Q68 74 52 70 Z" fill="${b.belly}" /><path d="M45 46 L50 56 M55 44 L60 55 M66 44 L70 55" stroke="#4D4640" stroke-width="2.8" stroke-linecap="round" />`;
@@ -296,7 +468,7 @@
   }
   function createCatSVG(b) {
     const tail = b.fluffy ? `<path class="cat-tail" d="M36 56 Q10 47 13 26 Q18 17 28 24 Q30 33 27 42 Q33 46 39 50 Z" fill="${b.tail}" stroke="${b.stroke}" stroke-width="2" />` : `<path class="cat-tail" d="M35 55 Q14 48 16 31 Q18 24 25 27 Q23 41 37 49 Z" fill="${b.tail}" stroke="${b.stroke}" stroke-width="2" />`;
-    return `<svg class="cat-svg" viewBox="0 0 140 105" xmlns="http://www.w3.org/2000/svg"><ellipse cx="68" cy="91" rx="34" ry="6" fill="rgba(70, 50, 30, 0.14)" /><g class="cat-body-group">${tail}<g class="leg-back-b"><rect x="36" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="41" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><g class="leg-front-b"><rect x="81" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="86" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><ellipse cx="64" cy="58" rx="30" ry="16" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatPatterns(b)}<g class="leg-back-a"><rect x="42" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="48" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g><g class="leg-front-a"><rect x="87" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="93" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g>${buildCatEars(b)}<circle cx="97" cy="41" r="${b.cheeks ? 17.5 : 16}" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatHeadDetails(b)}<g class="eyes-open"><circle cx="92" cy="39" r="2.7" fill="${b.leftEye}" /><circle cx="104" cy="39" r="2.7" fill="${b.rightEye}" /></g><g class="eyes-happy" style="display:none"><path d="M89 40 Q92 36 95 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /><path d="M101 40 Q104 36 107 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /></g><polygon points="97,43 100,43 98.5,46" fill="#FF8FA3" /></g></svg>`;
+    return `<svg class="cat-svg" viewBox="0 0 140 105" xmlns="http://www.w3.org/2000/svg"><ellipse cx="68" cy="91" rx="34" ry="6" fill="rgba(70, 50, 30, 0.14)" /><g class="cat-body-group">${tail}<g class="leg-back-b"><rect x="36" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="41" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><g class="leg-front-b"><rect x="81" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="86" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><ellipse cx="64" cy="58" rx="30" ry="16" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatPatterns(b)}<g class="leg-back-a"><rect x="42" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="48" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g><g class="leg-front-a"><rect x="87" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="93" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g>${buildCatEars(b)}<circle cx="97" cy="41" r="${b.cheeks ? 17.5 : 16}" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatHeadDetails(b)}<g class="eyes-open"><circle class="eye-track" data-cx="92" data-cy="39" data-max="2.2" cx="92" cy="39" r="2.7" fill="${b.leftEye}" /><circle class="eye-track" data-cx="104" data-cy="39" data-max="2.2" cx="104" cy="39" r="2.7" fill="${b.rightEye}" /></g><g class="eyes-happy" style="display:none"><path d="M89 40 Q92 36 95 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /><path d="M101 40 Q104 36 107 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /></g><polygon points="97,43 100,43 98.5,46" fill="#FF8FA3" /></g></svg>`;
   }
 
   // Giriş sahnesi kedileri
@@ -399,7 +571,7 @@
   });
 
   // Mini Oyun
-  const gameState = { active: false, rafId: null, lastTime: 0, score: 0, level: 1, energy: 100, cat: { x: 140, y: 180, dir: 1, w: 112, h: 84 }, mouse: { x: 460, y: 240, vx: 150, vy: 110, dir: 1, w: 64, h: 44 }, keys: { up: false, down: false, left: false, right: false } };
+  const gameState = { active: false, rafId: null, lastTime: 0, score: 0, level: 1, energy: 100, cat: { x: 140, y: 180, dir: 1, w: 112, h: 84 }, mouse: { x: 460, y: 240, vx: 150, vy: 110, w: 64, h: 44 }, keys: { up: false, down: false, left: false, right: false } };
   const getBreedForLevel = (l) => BREED_CATALOG[Math.max(0, l - 1) % BREED_CATALOG.length];
   function stopMiniGame() { gameState.active = false; if (gameState.rafId) cancelAnimationFrame(gameState.rafId); }
   function startMiniGame() {
@@ -476,6 +648,7 @@
 
   spawnCats();
   renderBreeds();
+  renderEvents();
   renderBuilderCat();
   requestAnimationFrame(animateCats);
 })();
