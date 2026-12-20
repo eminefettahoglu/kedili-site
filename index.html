@@ -220,72 +220,88 @@
 
       <div id="breeds-list" class="breeds-list"></div>
     </section>
-
-    <!-- Bilgilerim Butonuna Basıldığında Açılan / Odaklanan Kişisel Bilgi Alanı -->
-    <section id="visitor-profile" class="visitor-profile" hidden aria-label="Kullanıcı Bilgileri">
-      <div class="profile-backdrop-art" aria-hidden="true">
-        <span class="profile-orb profile-orb-1"></span>
-        <span class="profile-orb profile-orb-2"></span>
-        <span class="profile-paw-bg">🐾</span>
-      </div>
-
-      <div id="visitor-card" class="visitor-card">
-        <div class="visitor-badge-row">
-          <span class="visitor-tag">✨ Ziyaretçi Profili</span>
-          <button id="jump-siamese-btn" class="fav-breed-chip" type="button">
-            🩵 Siyam Kedisi Kartına Git
-          </button>
-        </div>
-
-        <h2 class="visitor-name">Emine Fettahoğlu</h2>
-        <p class="visitor-intro">
-          Siteyi açan kişinin bilgileri ve iletişim bağlantıları:
-        </p>
-
-        <dl class="visitor-details">
-          <div class="visitor-detail-item">
-            <dt>İsim</dt>
-            <dd>Emine Fettahoğlu</dd>
-          </div>
-          <div class="visitor-detail-item">
-            <dt>Yaş</dt>
-            <dd>18</dd>
-          </div>
-          <div class="visitor-detail-item">
-            <dt>Okuduğu Bölüm</dt>
-            <dd>Sosyal Hizmet</dd>
-          </div>
-          <div class="visitor-detail-item">
-            <dt>Üniversite</dt>
-            <dd>İstanbul Sabahattin Zaim Üniversitesi</dd>
-          </div>
-          <div class="visitor-detail-item visitor-detail-wide">
-            <dt>En Sevdiği Kedi Türü</dt>
-            <dd>Siyam Kedisi</dd>
-          </div>
-        </dl>
-
-        <div class="visitor-links">
-          <a
-            href="https://github.com/eminefettahoglu"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="profile-link-btn github-link"
-          >
-            <span>🐙 GitHub:</span>
-            <strong>github.com/eminefettahoglu</strong>
-          </a>
-          <a
-            href="mailto:eminefettah80@gmail.com"
-            class="profile-link-btn email-link"
-          >
-            <span>✉️ E-posta:</span>
-            <strong>eminefettah80@gmail.com</strong>
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <!-- Ayrı Tam Ekran Bilgilerim Sayfası (Oyun Ekranı Mantığıyla) -->
+  <section id="profile-page-view" class="profile-page-view" hidden aria-label="Kullanıcı Bilgileri Sayfası">
+    <div class="profile-page-bg" aria-hidden="true">
+      <span class="profile-orb profile-orb-1"></span>
+      <span class="profile-orb profile-orb-2"></span>
+      <span class="profile-orb profile-orb-3"></span>
+      <span class="profile-paw-bg profile-paw-bg-1">🐾</span>
+      <span class="profile-paw-bg profile-paw-bg-2">🐾</span>
+    </div>
+
+    <div class="profile-page-shell">
+      <div class="profile-page-hud">
+        <button id="back-from-profile-btn" class="game-back-btn" type="button">
+          ← Kataloğa Dön
+        </button>
+        <div class="profile-hud-title">👤 Bilgilerim</div>
+        <button id="profile-to-game-btn" class="game-nav-btn" type="button">
+          🐭 Fare Yakalama Oyunu
+        </button>
+      </div>
+
+      <div class="profile-page-content">
+        <div id="visitor-card" class="visitor-card">
+          <div class="visitor-badge-row">
+            <span class="visitor-tag">✨ Ziyaretçi Profili</span>
+            <button id="jump-siamese-btn" class="fav-breed-chip" type="button">
+              🩵 Siyam Kedisi Kartına Git
+            </button>
+          </div>
+
+          <h2 class="visitor-name">Emine Fettahoğlu</h2>
+          <p class="visitor-intro">
+            Siteyi açan kişinin bilgileri ve iletişim bağlantıları:
+          </p>
+
+          <dl class="visitor-details">
+            <div class="visitor-detail-item">
+              <dt>İsim</dt>
+              <dd>Emine Fettahoğlu</dd>
+            </div>
+            <div class="visitor-detail-item">
+              <dt>Yaş</dt>
+              <dd>18</dd>
+            </div>
+            <div class="visitor-detail-item">
+              <dt>Okuduğu Bölüm</dt>
+              <dd>Sosyal Hizmet</dd>
+            </div>
+            <div class="visitor-detail-item">
+              <dt>Üniversite</dt>
+              <dd>İstanbul Sabahattin Zaim Üniversitesi</dd>
+            </div>
+            <div class="visitor-detail-item visitor-detail-wide">
+              <dt>En Sevdiği Kedi Türü</dt>
+              <dd>Siyam Kedisi</dd>
+            </div>
+          </dl>
+
+          <div class="visitor-links">
+            <a
+              href="https://github.com/eminefettahoglu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="profile-link-btn github-link"
+            >
+              <span>🐙 GitHub:</span>
+              <strong>github.com/eminefettahoglu</strong>
+            </a>
+            <a
+              href="mailto:eminefettah80@gmail.com"
+              class="profile-link-btn email-link"
+            >
+              <span>✉️ E-posta:</span>
+              <strong>eminefettah80@gmail.com</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Sitenin Sağ Kenarındaki Etkileşimli Kedi Kafası -->
   <div id="side-cat-widget" class="side-cat-widget" aria-label="Etkileşimli Kedi Kafası">

@@ -10,9 +10,12 @@
   const mainSite = document.getElementById("main-site");
   const replayIntroBtn = document.getElementById("replay-intro-btn");
   const breedsList = document.getElementById("breeds-list");
+
+  // Bilgilerim Sayfası elemanları
   const openProfileBtn = document.getElementById("open-profile-btn");
-  const visitorProfile = document.getElementById("visitor-profile");
-  const visitorCard = document.getElementById("visitor-card");
+  const profilePageView = document.getElementById("profile-page-view");
+  const backFromProfileBtn = document.getElementById("back-from-profile-btn");
+  const profileToGameBtn = document.getElementById("profile-to-game-btn");
   const jumpSiameseBtn = document.getElementById("jump-siamese-btn");
 
   // Sağ kenar etkileşimli kedi kafası elemanları
@@ -377,7 +380,6 @@
   let isSiteUnlocked = false;
   let transitionTimers = [];
   let isCloudTransitioning = false;
-  let highlightTimer = null;
 
   let dragState = {
     active: false,
@@ -387,36 +389,63 @@
     hoveredCat: null,
   };
 
-  // ---------------- BİLGİLERİM BUTONU ETKİLEŞİMİ ----------------
-  function showAndScrollToProfile() {
-    if (!visitorProfile) return;
-    visitorProfile.hidden = false;
-    visitorProfile.scrollIntoView({ behavior: "smooth", block: "center" });
-
-    if (visitorCard) {
-      visitorCard.classList.remove("is-highlighted");
-      void visitorCard.offsetWidth;
-      visitorCard.classList.add("is-highlighted");
-      if (highlightTimer) clearTimeout(highlightTimer);
-      highlightTimer = setTimeout(() => {
-        if (visitorCard) visitorCard.classList.remove("is-highlighted");
-      }, 950);
-    }
-  }
-
-  if (openProfileBtn) {
-    openProfileBtn.addEventListener("click", showAndScrollToProfile);
-  }
-
-  if (jumpSiameseBtn) {
-    jumpSiameseBtn.addEventListener("click", () => {
-      const siameseEl = document.getElementById("breed-siyam-kedisi");
-      if (siameseEl) {
-        siameseEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      playMeowSound(false);
+  // ---------------- BİLGİLERİM SAYFASI GEÇİŞLERİ ----------------
+  function openProfilePageWithClouds() {
+    clearTransitionTimers();
+    runCloudTransition({
+      paw: "👤",
+      message: "Bilgilerim sayfası açılıyor...",
+      initialDelay: 0,
+      onMidpoint: () => {
+        if (mainSite) mainSite.hidden = true;
+        if (miniGameView) miniGameView.hidden = true;
+        if (profilePageView) {
+          profilePageView.hidden = false;
+          profilePageView.scrollTop = 0;
+        }
+      },
     });
   }
+
+  function returnFromProfileToCatalogWithClouds() {
+    clearTransitionTimers();
+    runCloudTransition({
+      paw: "🐾",
+      message: "Kedi Irkları Kataloğuna dönülüyor...",
+      initialDelay: 0,
+      onMidpoint: () => {
+        if (profilePageView) profilePageView.hidden = true;
+        if (miniGameView) miniGameView.hidden = true;
+        if (mainSite) mainSite.hidden = false;
+      },
+    });
+  }
+
+  function jumpToSiameseFromProfile() {
+    clearTransitionTimers();
+    runCloudTransition({
+      paw: "🩵",
+      message: "Siyam Kedisi kartına gidiliyor...",
+      initialDelay: 0,
+      onMidpoint: () => {
+        if (profilePageView) profilePageView.hidden = true;
+        if (miniGameView) miniGameView.hidden = true;
+        if (mainSite) mainSite.hidden = false;
+        setTimeout(() => {
+          const siameseEl = document.getElementById("breed-siyam-kedisi");
+          if (siameseEl) {
+            siameseEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 120);
+        playMeowSound(false);
+      },
+    });
+  }
+
+  if (openProfileBtn) openProfileBtn.addEventListener("click", openProfilePageWithClouds);
+  if (backFromProfileBtn) backFromProfileBtn.addEventListener("click", returnFromProfileToCatalogWithClouds);
+  if (profileToGameBtn) profileToGameBtn.addEventListener("click", openMiniGameWithClouds);
+  if (jumpSiameseBtn) jumpSiameseBtn.addEventListener("click", jumpToSiameseFromProfile);
 
   // ---------------- SAĞ KENAR KEDİ KAFASI ETKİLEŞİMİ ----------------
   const sideCatState = {
@@ -912,6 +941,7 @@
       onMidpoint: () => {
         if (mainSite) mainSite.hidden = false;
         if (miniGameView) miniGameView.hidden = true;
+        if (profilePageView) profilePageView.hidden = true;
         if (introGate) introGate.classList.add("is-opening");
       },
     });
@@ -981,7 +1011,7 @@
     isSiteUnlocked = false;
     if (mainSite) mainSite.hidden = true;
     if (miniGameView) miniGameView.hidden = true;
-    if (visitorProfile) visitorProfile.hidden = true;
+    if (profilePageView) profilePageView.hidden = true;
     if (introGate) introGate.classList.remove("is-opening");
     if (cloudCurtain) cloudCurtain.classList.remove("is-visible", "is-parting");
     if (catFood) catFood.classList.remove("is-consumed");
@@ -1327,6 +1357,7 @@
       initialDelay: 0,
       onMidpoint: () => {
         if (mainSite) mainSite.hidden = true;
+        if (profilePageView) profilePageView.hidden = true;
         if (miniGameView) miniGameView.hidden = false;
         startMiniGame();
       },
@@ -1342,6 +1373,7 @@
       initialDelay: 0,
       onMidpoint: () => {
         if (miniGameView) miniGameView.hidden = true;
+        if (profilePageView) profilePageView.hidden = true;
         if (mainSite) mainSite.hidden = false;
       },
     });
