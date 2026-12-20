@@ -33,6 +33,7 @@
   const openCareBtn = document.getElementById("open-care-btn");
   const openGameBtn = document.getElementById("open-game-btn");
   const themeToggleBtn = document.getElementById("theme-toggle-btn");
+  const langToggleBtn = document.getElementById("lang-toggle-btn");
   const laserToggleBtn = document.getElementById("laser-toggle-btn");
   const laserDotEl = document.getElementById("laser-dot");
   const jumpSiameseBtn = document.getElementById("jump-siamese-btn");
@@ -58,6 +59,154 @@
   const gameOverOverlay = document.getElementById("game-over-overlay");
   const gameOverSummary = document.getElementById("game-over-summary");
   const dpadButtons = document.querySelectorAll(".dpad-btn");
+
+  // TÜRKÇE / İNGİLİZCE DİL SÖZLÜĞÜ
+  let currentLang = "tr";
+  const I18N = {
+    tr: {
+      intro_title: "Merhaba :)",
+      intro_sub: "Hoş geldiniz! Siteye girmek için aşağıdaki kedi mamasını koşan kedilerden birine götürüp besleyin.",
+      slot_hint: "Mama burada",
+      food_label: "Kedi Maması",
+      status_hint: "Mamayı tutup bir kedinin üstüne sürükleyin ve bırakın 🐾",
+      brand: "Kedili Site",
+      nav_map: "🗺️ Harita",
+      nav_events: "🎟️ Etkinlik",
+      nav_bowl: "🥛 Kase",
+      nav_box: "📦 Kutu",
+      nav_quiz: "🧩 Test",
+      nav_builder: "🎨 Tasarla",
+      nav_care: "🩺 Bakım",
+      nav_game: "🐭 Oyun",
+      nav_laser: "🔴 Lazer",
+      catalog_badge: "🐾 Kedi Dünyası",
+      catalog_title: "Kedi Irkları ve Özellikleri",
+      catalog_sub: "Farklı kedi ırklarını incele; üst menüden Lazer modunu açarsan tüm kedilerin gözleri seni takip eder!",
+      back_catalog: "← Kataloğa Dön",
+      profile_title: "👤 Bilgilerim",
+      profile_tag: "✨ Ziyaretçi Profili",
+      go_siamese: "🩵 Siyam Kedisi Kartına Git",
+      profile_intro: "Siteyi açan kişinin bilgileri ve iletişim bağlantıları:",
+      lbl_name: "İsim",
+      lbl_age: "Yaş",
+      lbl_major: "Okuduğu Bölüm",
+      lbl_uni: "Üniversite",
+      lbl_fav: "En Sevdiği Kedi Türü",
+      map_title: "🗺️ İstanbul Kedi Haritası",
+      map_reset: "Haritayı Ortala",
+      filter_all: "Tümü",
+      filter_coast: "🌊 Sahiller",
+      filter_park: "🌳 Parklar",
+      filter_street: "🏘️ Tarihi Sokaklar",
+      events_title: "🎟️ Kedi Etkinlikleri & Bilet Fiyatları",
+      efilter_free: "🎁 Ücretsiz",
+      efilter_workshop: "🎨 Atölye",
+      efilter_exhibit: "🖼️ Sergi & Kafe",
+      events_note: "Not: Fiyatlar bilgilendirme amaçlı güncel yaklaşık aralıklardır; etkinliğe gitmeden önce mekan duyurularını kontrol etmek iyi olur.",
+      bowl_title: "🥛 İnteraktif Süt / Mama Kasesi",
+      bowl_empty: "Kaseyi Boşalt",
+      bowl_milk: "🥛 Süt Doldur",
+      bowl_food: "🍲 Kuru Mama Doldur",
+      bowl_hint: "Butona basılı tut ve kaseyi tam %100 doldur (taşırırsan kedi kızar! 😾)",
+      bowl_hold_btn: "Basılı Tut ve Doldur ⬇️",
+      bowl_perfect: "Mükemmel! Tam kıvamında doldu, mırıl mırıl...",
+      bowl_overflow: "Eyvah taşırdın! Kedi kızdı ve pati atıyor! 🐾",
+      bowl_reset_msg: "Kase tertemiz ve sıfırlandı! Yeniden doldurabilirsin.",
+      box_title: "📦 Sürpriz Kedi Kutusu",
+      box_close: "Kutuyu Kapat",
+      box_sub: "Kediler kutulara bayılır! Aşağıdaki kutuya her tıkladığında açılıp kapanır ve sana günün sözünü / alıntısını verir.",
+      box_label: "📦 KEDİ",
+      quiz_title: "🧩 Bugün Hangi Kedisin?",
+      quiz_restart: "Yeniden Çöz",
+      builder_title: "🎨 Kendi Kedini Tasarla",
+      builder_random: "🎲 Rastgele Oluştur",
+      builder_name: "İsim Öner",
+      care_title: "🩺 Kedi Bakımı & İlk Yardım",
+      game_over_title: "Kedi Çok Yoruldu ve Uyudu!",
+      game_replay: "Tekrar Oyna",
+      game_hint: "Yön Tuşları veya W A S D ile oyna.",
+    },
+    en: {
+      intro_title: "Hello :)",
+      intro_sub: "Welcome! Drag the cat food below to one of the running cats to feed it and enter the site.",
+      slot_hint: "Food here",
+      food_label: "Cat Food",
+      status_hint: "Drag and drop the food onto a running cat 🐾",
+      brand: "Cat World",
+      nav_map: "🗺️ Map",
+      nav_events: "🎟️ Events",
+      nav_bowl: "🥛 Bowl",
+      nav_box: "📦 Box",
+      nav_quiz: "🧩 Quiz",
+      nav_builder: "🎨 Builder",
+      nav_care: "🩺 Care",
+      nav_game: "🐭 Game",
+      nav_laser: "🔴 Laser",
+      catalog_badge: "🐾 Cat World",
+      catalog_title: "Cat Breeds & Traits",
+      catalog_sub: "Explore different cat breeds; turn on Laser mode in the top menu and watch all cats follow your cursor!",
+      back_catalog: "← Back to Catalog",
+      profile_title: "👤 My Profile",
+      profile_tag: "✨ Visitor Profile",
+      go_siamese: "🩵 Jump to Siamese Cat",
+      profile_intro: "Creator information and contact links:",
+      lbl_name: "Name",
+      lbl_age: "Age",
+      lbl_major: "Department",
+      lbl_uni: "University",
+      lbl_fav: "Favorite Cat Breed",
+      map_title: "🗺️ Istanbul Cat Map",
+      map_reset: "Center Map",
+      filter_all: "All",
+      filter_coast: "🌊 Coasts",
+      filter_park: "🌳 Parks",
+      filter_street: "🏘️ Historic Streets",
+      events_title: "🎟️ Cat Events & Ticket Prices",
+      efilter_free: "🎁 Free",
+      efilter_workshop: "🎨 Workshops",
+      efilter_exhibit: "🖼️ Exhibits & Cafes",
+      events_note: "Note: Prices are approximate ranges for reference; please check venue announcements before attending.",
+      bowl_title: "🥛 Interactive Milk / Food Bowl",
+      bowl_empty: "Empty Bowl",
+      bowl_milk: "🥛 Pour Milk",
+      bowl_food: "🍲 Pour Kibble",
+      bowl_hint: "Hold the button to fill the bowl to 100% (overflow makes the cat angry! 😾)",
+      bowl_hold_btn: "Hold to Pour ⬇️",
+      bowl_perfect: "Purr-fect! Filled right to the brim...",
+      bowl_overflow: "Oops, you spilled it! The cat is angry! 🐾",
+      bowl_reset_msg: "The bowl is clean and reset! Fill it again.",
+      box_title: "📦 Surprise Cat Box",
+      box_close: "Close Box",
+      box_sub: "Cats love boxes! Click the box to toggle it open/closed and get a daily quote.",
+      box_label: "📦 CAT",
+      quiz_title: "🧩 Which Cat Are You Today?",
+      quiz_restart: "Retake Quiz",
+      builder_title: "🎨 Design Your Own Cat",
+      builder_random: "🎲 Randomize",
+      builder_name: "Suggest Name",
+      care_title: "🩺 Cat Care & First Aid",
+      game_over_title: "The Cat Got Tired and Fell Asleep!",
+      game_replay: "Play Again",
+      game_hint: "Play with Arrow Keys or W A S D.",
+    },
+  };
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    if (langToggleBtn) langToggleBtn.textContent = lang.toUpperCase();
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (I18N[lang][key]) el.textContent = I18N[lang][key];
+    });
+    renderEvents();
+  }
+
+  langToggleBtn?.addEventListener("click", () => {
+    const next = currentLang === "tr" ? "en" : "tr";
+    applyLanguage(next);
+    showSideBubble(next === "en" ? "Meow! Now in English! 🌍" : "Miyav! Şimdi Türkçe! 🐾", false);
+  });
 
   const BREED_CATALOG = [
     { id: "van-kedisi", name: "Van Kedisi", origin: "Türkiye (Van)", description: "Bembeyaz ipeksi kürkü ve bir gözü mavi, diğer gözü kehribar olabilen bakışlarıyla ünlüdür. Suyu çok sever.", traits: [{ label: "Karakter", value: "Oyuncu, zeki ve enerjik" }, { label: "Tüy Yapısı", value: "Yarı uzun, yumuşak" }], visual: { body: "#FFFFFF", belly: "#FFF8F2", earOuter: "#FFFFFF", earInner: "#FFAEBE", tail: "#FFFFFF", paws: "#FFFFFF", stroke: "#D7C9BE", leftEye: "#38BDF8", rightEye: "#F59E0B", pattern: "none", fluffy: true } },
@@ -87,13 +236,13 @@
   let dragState = { active: false, pointerId: null, offsetX: 0, offsetY: 0, hoveredCat: null };
   let laserModeActive = false;
 
-  // LAZER MODU (TÜM KEDİLERİN GÖZLERİ TAKİP EDER)
+  // LAZER MODU
   laserToggleBtn?.addEventListener("click", () => {
     laserModeActive = !laserModeActive;
     document.body.classList.toggle("laser-mode", laserModeActive);
     laserToggleBtn.classList.toggle("is-active", laserModeActive);
     if (laserDotEl) laserDotEl.hidden = !laserModeActive;
-    showSideBubble(laserModeActive ? "Lazer mi o?! Nereye gidiyor! 🔴" : "Oh, lazer gitti...", false);
+    showSideBubble(laserModeActive ? (currentLang === "en" ? "Laser! Catch it! 🔴" : "Lazer mi o?! Nereye gidiyor! 🔴") : (currentLang === "en" ? "Oh, it's gone..." : "Oh, lazer gitti..."), false);
     if (!laserModeActive) {
       document.querySelectorAll(".eye-track").forEach((eye) => {
         eye.setAttribute("cx", eye.dataset.cx);
@@ -104,25 +253,15 @@
 
   window.addEventListener("pointermove", (e) => {
     if (!laserModeActive) return;
-    if (laserDotEl) {
-      laserDotEl.style.left = `${e.clientX}px`;
-      laserDotEl.style.top = `${e.clientY}px`;
-    }
-    const eyes = document.querySelectorAll(".eye-track");
-    eyes.forEach((eye) => {
+    if (laserDotEl) { laserDotEl.style.left = `${e.clientX}px`; laserDotEl.style.top = `${e.clientY}px`; }
+    document.querySelectorAll(".eye-track").forEach((eye) => {
       const rect = eye.getBoundingClientRect();
       if (!rect.width && !rect.height) return;
-      const ex = rect.left + rect.width / 2;
-      const ey = rect.top + rect.height / 2;
-      const dx = e.clientX - ex;
-      const dy = e.clientY - ey;
-      const dist = Math.hypot(dx, dy) || 1;
-      const maxMove = Number(eye.dataset.max || 2.2);
-      const scale = Math.min(maxMove, dist / 28) / dist;
-      const baseCx = Number(eye.dataset.cx);
-      const baseCy = Number(eye.dataset.cy);
-      eye.setAttribute("cx", (baseCx + dx * scale).toFixed(2));
-      eye.setAttribute("cy", (baseCy + dy * scale).toFixed(2));
+      const ex = rect.left + rect.width / 2, ey = rect.top + rect.height / 2;
+      const dx = e.clientX - ex, dy = e.clientY - ey, dist = Math.hypot(dx, dy) || 1;
+      const maxMove = Number(eye.dataset.max || 2.2), scale = Math.min(maxMove, dist / 28) / dist;
+      eye.setAttribute("cx", (Number(eye.dataset.cx) + dx * scale).toFixed(2));
+      eye.setAttribute("cy", (Number(eye.dataset.cy) + dy * scale).toFixed(2));
     });
   });
 
@@ -138,20 +277,20 @@
     });
   }
 
-  document.querySelectorAll("[data-go-catalog]").forEach((btn) => btn.addEventListener("click", () => navigateWithClouds(mainSite, "🐾", "Kedi Irkları Kataloğuna dönülüyor...")));
+  document.querySelectorAll("[data-go-catalog]").forEach((btn) => btn.addEventListener("click", () => navigateWithClouds(mainSite, "🐾", currentLang === "en" ? "Returning to catalog..." : "Kedi Irkları Kataloğuna dönülüyor...")));
   document.querySelectorAll("[data-go-game]").forEach((btn) => btn.addEventListener("click", openMiniGameWithClouds));
 
-  openProfileBtn?.addEventListener("click", () => navigateWithClouds(profilePageView, "👤", "Bilgilerim sayfası açılıyor..."));
-  openMapBtn?.addEventListener("click", () => navigateWithClouds(mapPageView, "🗺️", "İstanbul Kedi Haritası açılıyor...", initIstanbulMap));
-  openEventsBtn?.addEventListener("click", () => navigateWithClouds(eventsPageView, "🎟️", "Etkinlikler ve bilet fiyatları yükleniyor...", renderEvents));
-  openBowlBtn?.addEventListener("click", () => navigateWithClouds(bowlPageView, "🥛", "Mama ve süt kasesi hazırlanıyor..."));
-  openBoxBtn?.addEventListener("click", () => navigateWithClouds(boxPageView, "📦", "Sürpriz kedi kutusu geliyor..."));
-  openQuizBtn?.addEventListener("click", () => navigateWithClouds(quizPageView, "🧩", "Hangi Kedisin testi başlıyor...", renderQuizStep));
-  openBuilderBtn?.addEventListener("click", () => navigateWithClouds(builderPageView, "🎨", "Kedi Tasarım Atölyesi açılıyor...", renderBuilderCat));
-  openCareBtn?.addEventListener("click", () => navigateWithClouds(carePageView, "🩺", "Kedi Bakımı Rehberi açılıyor..."));
+  openProfileBtn?.addEventListener("click", () => navigateWithClouds(profilePageView, "👤", currentLang === "en" ? "Opening profile..." : "Bilgilerim sayfası açılıyor..."));
+  openMapBtn?.addEventListener("click", () => navigateWithClouds(mapPageView, "🗺️", currentLang === "en" ? "Opening cat map..." : "İstanbul Kedi Haritası açılıyor...", initIstanbulMap));
+  openEventsBtn?.addEventListener("click", () => navigateWithClouds(eventsPageView, "🎟️", currentLang === "en" ? "Loading events..." : "Etkinlikler ve bilet fiyatları yükleniyor...", renderEvents));
+  openBowlBtn?.addEventListener("click", () => navigateWithClouds(bowlPageView, "🥛", currentLang === "en" ? "Preparing the bowl..." : "Mama ve süt kasesi hazırlanıyor..."));
+  openBoxBtn?.addEventListener("click", () => navigateWithClouds(boxPageView, "📦", currentLang === "en" ? "Bringing the mystery box..." : "Sürpriz kedi kutusu geliyor..."));
+  openQuizBtn?.addEventListener("click", () => navigateWithClouds(quizPageView, "🧩", currentLang === "en" ? "Starting quiz..." : "Hangi Kedisin testi başlıyor...", renderQuizStep));
+  openBuilderBtn?.addEventListener("click", () => navigateWithClouds(builderPageView, "🎨", currentLang === "en" ? "Opening cat builder..." : "Kedi Tasarım Atölyesi açılıyor...", renderBuilderCat));
+  openCareBtn?.addEventListener("click", () => navigateWithClouds(carePageView, "🩺", currentLang === "en" ? "Opening care guide..." : "Kedi Bakımı Rehberi açılıyor..."));
 
   jumpSiameseBtn?.addEventListener("click", () => {
-    navigateWithClouds(mainSite, "🩵", "Siyam Kedisi kartına gidiliyor...", () => {
+    navigateWithClouds(mainSite, "🩵", currentLang === "en" ? "Going to Siamese cat..." : "Siyam Kedisi kartına gidiliyor...", () => {
       setTimeout(() => document.getElementById("breed-siyam-kedisi")?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
       playMeowSound(false);
     });
@@ -160,17 +299,17 @@
   themeToggleBtn?.addEventListener("click", () => {
     const isDark = document.body.classList.toggle("dark-mode");
     themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
-    showSideBubble(isDark ? "Uyku vakti mi? Gözlerim parlıyor! 🌙" : "Günaydın! Güneş çıktı! ☀️", false);
+    showSideBubble(isDark ? (currentLang === "en" ? "Night mode! My eyes glow! 🌙" : "Uyku vakti mi? Gözlerim parlıyor! 🌙") : (currentLang === "en" ? "Good morning! ☀️" : "Günaydın! Güneş çıktı! ☀️"), false);
   });
 
-  // 1) ETKİNLİKLER & BİLET FİYATLARI
+  // ETKİNLİKLER & BİLET FİYATLARI
   const CAT_EVENTS = [
-    { title: "Kedi Temalı Seramik & Kupa Boyama", type: "workshop", place: "Kadıköy Moda Atölye", date: "Hafta sonu seansları", student: "250 TL", full: "350 TL", free: false },
-    { title: "Sokak Kedileri İçin Ev Yapım Atölyesi", type: "free", place: "Maçka Parkı Buluşma Alanı", date: "Aylık gönüllü etkinlik", student: "Ücretsiz", full: "Ücretsiz", free: true },
-    { title: "Kedi Fotoğrafları Sergisi: Şehrin Patileri", type: "exhibit", place: "Beyoğlu Galata Sanat Evi", date: "Salı – Pazar", student: "80 TL", full: "150 TL", free: false },
-    { title: "Miyav Kafe Tanışma & Oyun Saati", type: "exhibit", place: "Beşiktaş Çarşı", date: "Her gün 11:00–21:00", student: "120 TL (İçecek dahil)", full: "180 TL (İçecek dahil)", free: false },
-    { title: "Kedi Sahiplendirme & Sağlık Günü", type: "free", place: "Gülhane Parkı Etkinlik Alanı", date: "Pazar günleri", student: "Ücretsiz", full: "Ücretsiz", free: true },
-    { title: "Kedi Çizim & Suluboya İllüstrasyon", type: "workshop", place: "Cihangir Tasarım Stüdyosu", date: "Cumartesi 14:00", student: "220 TL", full: "320 TL", free: false },
+    { title: "Kedi Temalı Seramik & Kupa Boyama", title_en: "Cat-Themed Ceramic & Mug Painting", type: "workshop", place: "Kadıköy Moda Atölye", date: "Hafta sonu seansları", student: "250 TL", full: "350 TL", free: false },
+    { title: "Sokak Kedileri İçin Ev Yapım Atölyesi", title_en: "Stray Cat Shelter Building Workshop", type: "free", place: "Maçka Parkı Buluşma Alanı", date: "Aylık gönüllü etkinlik", student: "Ücretsiz", full: "Ücretsiz", free: true },
+    { title: "Kedi Fotoğrafları Sergisi: Şehrin Patileri", title_en: "Cat Photo Exhibit: Paws of the City", type: "exhibit", place: "Beyoğlu Galata Sanat Evi", date: "Salı – Pazar", student: "80 TL", full: "150 TL", free: false },
+    { title: "Miyav Kafe Tanışma & Oyun Saati", title_en: "Meow Cafe Hangout & Playtime", type: "exhibit", place: "Beşiktaş Çarşı", date: "Her gün 11:00–21:00", student: "120 TL (İçecek dahil)", full: "180 TL (İçecek dahil)", free: false },
+    { title: "Kedi Sahiplendirme & Sağlık Günü", title_en: "Cat Adoption & Health Day", type: "free", place: "Gülhane Parkı Etkinlik Alanı", date: "Pazar günleri", student: "Ücretsiz", full: "Ücretsiz", free: true },
+    { title: "Kedi Çizim & Suluboya İllüstrasyon", title_en: "Cat Drawing & Watercolor Illustration", type: "workshop", place: "Cihangir Tasarım Stüdyosu", date: "Cumartesi 14:00", student: "220 TL", full: "320 TL", free: false },
   ];
   let activeEventFilter = "all";
 
@@ -182,17 +321,15 @@
     list.forEach((ev) => {
       const card = document.createElement("article");
       card.className = "event-card";
+      const freeLabel = currentLang === "en" ? "🎁 Free Entry" : "🎁 Giriş: Ücretsiz";
+      const studentLabel = currentLang === "en" ? `🎓 Student: ${ev.student}` : `🎓 Öğrenci: ${ev.student}`;
+      const fullLabel = currentLang === "en" ? `🎫 Full: ${ev.full}` : `🎫 Tam: ${ev.full}`;
       card.innerHTML = `
-        <div class="event-card-top">
-          <span class="event-badge">${ev.date}</span>
-        </div>
-        <h3>${ev.title}</h3>
+        <div class="event-card-top"><span class="event-badge">${ev.date}</span></div>
+        <h3>${currentLang === "en" ? ev.title_en : ev.title}</h3>
         <p class="event-place">📍 ${ev.place}</p>
         <div class="event-prices">
-          ${ev.free ? `<span class="price-pill price-pill-free">🎁 Giriş: Ücretsiz</span>` : `
-            <span class="price-pill">🎓 Öğrenci: ${ev.student}</span>
-            <span class="price-pill price-pill-full">🎫 Tam: ${ev.full}</span>
-          `}
+          ${ev.free ? `<span class="price-pill price-pill-free">${freeLabel}</span>` : `<span class="price-pill">${studentLabel}</span><span class="price-pill price-pill-full">${fullLabel}</span>`}
         </div>
       `;
       grid.appendChild(card);
@@ -208,9 +345,11 @@
     });
   });
 
-  // 2) İNTERAKTİF MAMA / SÜT KASESİ
+  // İNTERAKTİF MAMA / SÜT KASESİ — GEÇİŞTE SIFIRLAMA & TAŞMA EFEKTİ
   let bowlLevel = 0, bowlMode = "milk", pourInterval = null;
   const bowlLiquid = document.getElementById("bowl-liquid");
+  const bowlVisual = document.getElementById("bowl-visual");
+  const bowlOverflowLayer = document.getElementById("bowl-overflow-layer");
   const bowlPercent = document.getElementById("bowl-percent");
   const bowlStatus = document.getElementById("bowl-status");
   const bowlMood = document.getElementById("bowl-cat-mood");
@@ -222,6 +361,31 @@
     if (bowlPercent) bowlPercent.textContent = `${Math.min(100, Math.round(bowlLevel))}%`;
   }
 
+  function resetBowlState() {
+    stopPouring();
+    bowlLevel = 0;
+    updateBowlUI();
+    if (bowlOverflowLayer) bowlOverflowLayer.innerHTML = "";
+    if (bowlMood) bowlMood.textContent = "😺";
+    if (bowlStatus) bowlStatus.textContent = I18N[currentLang].bowl_reset_msg;
+  }
+
+  function spawnOverflowEffect() {
+    if (!bowlOverflowLayer) return;
+    bowlVisual?.classList.remove("is-shake");
+    void bowlVisual?.offsetWidth;
+    bowlVisual?.classList.add("is-shake");
+    for (let i = 0; i < 14; i++) {
+      const drop = document.createElement("span");
+      drop.className = `overflow-drop ${bowlMode}`;
+      const fromLeft = Math.random() > 0.5;
+      drop.style.left = fromLeft ? `${38 + Math.random() * 22}px` : `${205 + Math.random() * 22}px`;
+      drop.style.setProperty("--dx", `${(fromLeft ? -1 : 1) * (15 + Math.random() * 40)}px`);
+      bowlOverflowLayer.appendChild(drop);
+      setTimeout(() => drop.remove(), 1000);
+    }
+  }
+
   function stopPouring() {
     if (pourInterval) { clearInterval(pourInterval); pourInterval = null; }
     pourStream?.classList.remove("is-pouring");
@@ -231,17 +395,18 @@
     if (pourInterval) return;
     pourStream?.classList.add("is-pouring");
     pourInterval = setInterval(() => {
-      bowlLevel += 2.2;
+      bowlLevel += 2.4;
       updateBowlUI();
-      if (bowlLevel >= 96 && bowlLevel <= 102) {
+      if (bowlLevel >= 95 && bowlLevel <= 103) {
         if (bowlMood) bowlMood.textContent = "😻";
-        if (bowlStatus) bowlStatus.textContent = "Mükemmel! Tam kıvamında doldu, mırıl mırıl...";
-      } else if (bowlLevel > 105) {
+        if (bowlStatus) bowlStatus.textContent = I18N[currentLang].bowl_perfect;
+      } else if (bowlLevel > 104) {
         stopPouring();
         bowlLevel = 100;
         updateBowlUI();
+        spawnOverflowEffect();
         if (bowlMood) bowlMood.textContent = "😾";
-        if (bowlStatus) bowlStatus.textContent = "Eyvah taşırdın! Kedi kızdı ve pati atıyor! 🐾";
+        if (bowlStatus) bowlStatus.textContent = I18N[currentLang].bowl_overflow;
         playMeowSound(true);
       }
     }, 55);
@@ -249,12 +414,7 @@
 
   pourHoldBtn?.addEventListener("pointerdown", (e) => { e.preventDefault(); startPouring(); });
   ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => pourHoldBtn?.addEventListener(ev, stopPouring));
-
-  document.getElementById("empty-bowl-btn")?.addEventListener("click", () => {
-    stopPouring(); bowlLevel = 0; updateBowlUI();
-    if (bowlMood) bowlMood.textContent = "😺";
-    if (bowlStatus) bowlStatus.textContent = "Kase tertemiz! Yeniden doldurabilirsin.";
-  });
+  document.getElementById("empty-bowl-btn")?.addEventListener("click", resetBowlState);
 
   document.querySelectorAll("[data-bmode]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -263,10 +423,11 @@
       bowlMode = btn.dataset.bmode;
       bowlLiquid?.classList.toggle("is-food", bowlMode === "food");
       pourStream?.classList.toggle("is-food", bowlMode === "food");
+      resetBowlState();
     });
   });
 
-  // 3) SÜRPRİZ KEDİ KUTUSU
+  // SÜRPRİZ KEDİ KUTUSU — HER TIKLAMADA AÇILIP KAPANIR
   const CAT_QUOTES = [
     { text: "Kedilerle geçirilen zaman asla boşa harcanmış değildir.", author: "— Sigmund Freud" },
     { text: "Bir kedinin güvenini kazanmak, dünyanın en güzel ödüllerinden biridir.", author: "— Kedi Atasözü" },
@@ -281,13 +442,17 @@
   const boxQuoteAuthor = document.getElementById("box-quote-author");
 
   mysteryBoxBtn?.addEventListener("click", () => {
-    mysteryBoxBtn.classList.add("is-open");
-    const q = CAT_QUOTES[Math.floor(Math.random() * CAT_QUOTES.length)];
-    if (boxQuoteText) boxQuoteText.textContent = `"${q.text}"`;
-    if (boxQuoteAuthor) boxQuoteAuthor.textContent = q.author;
-    if (boxQuotePanel) boxQuotePanel.hidden = false;
-    playMeowSound(false);
-    spawnHeartsAround(mysteryBoxBtn);
+    const isNowOpen = mysteryBoxBtn.classList.toggle("is-open");
+    if (isNowOpen) {
+      const q = CAT_QUOTES[Math.floor(Math.random() * CAT_QUOTES.length)];
+      if (boxQuoteText) boxQuoteText.textContent = `"${q.text}"`;
+      if (boxQuoteAuthor) boxQuoteAuthor.textContent = q.author;
+      if (boxQuotePanel) boxQuotePanel.hidden = false;
+      playMeowSound(false);
+      spawnHeartsAround(mysteryBoxBtn);
+    } else {
+      if (boxQuotePanel) boxQuotePanel.hidden = true;
+    }
   });
   document.getElementById("reset-box-btn")?.addEventListener("click", () => {
     mysteryBoxBtn?.classList.remove("is-open");
@@ -441,13 +606,13 @@
     if (sideCatState.clickTimestamps.length >= 3) {
       sideCatState.clickTimestamps = [];
       sideCatWidget.classList.add("is-angry"); sideCatWidget.classList.remove("is-swiping"); void sideCatWidget.offsetWidth; sideCatWidget.classList.add("is-swiping");
-      playMeowSound(true); showSideBubble("Hımm! Pati geliyor! 😾", true);
+      playMeowSound(true); showSideBubble(currentLang === "en" ? "Hiss! Paw incoming! 😾" : "Hımm! Pati geliyor! 😾", true);
       clearTimeout(sideCatState.angryTimer); sideCatState.angryTimer = setTimeout(() => sideCatWidget.classList.remove("is-angry"), 1250);
       clearTimeout(sideCatState.swipeTimer); sideCatState.swipeTimer = setTimeout(() => sideCatWidget.classList.remove("is-swiping"), 650);
-    } else { playMeowSound(false); showSideBubble("Miyav! 👅🐾", false); }
+    } else { playMeowSound(false); showSideBubble(currentLang === "en" ? "Meow! 👅🐾" : "Miyav! 👅🐾", false); }
   });
 
-  // SVG Kedi Çizim (Lazer için eye-track sınıflı)
+  // SVG Kedi Çizim
   function buildCatPatterns(b) {
     if (b.pattern === "orangeWhite") return `<path d="M54 55 Q72 60 88 56 L86 71 Q68 74 52 70 Z" fill="${b.belly}" /><ellipse cx="97" cy="49" rx="10" ry="7" fill="${b.belly}" />`;
     if (b.pattern === "tabby") return `<path d="M52 57 Q70 62 86 58 L84 71 Q68 74 52 70 Z" fill="${b.belly}" /><path d="M45 46 L50 56 M55 44 L60 55 M66 44 L70 55" stroke="#4D4640" stroke-width="2.8" stroke-linecap="round" />`;
@@ -468,10 +633,9 @@
   }
   function createCatSVG(b) {
     const tail = b.fluffy ? `<path class="cat-tail" d="M36 56 Q10 47 13 26 Q18 17 28 24 Q30 33 27 42 Q33 46 39 50 Z" fill="${b.tail}" stroke="${b.stroke}" stroke-width="2" />` : `<path class="cat-tail" d="M35 55 Q14 48 16 31 Q18 24 25 27 Q23 41 37 49 Z" fill="${b.tail}" stroke="${b.stroke}" stroke-width="2" />`;
-    return `<svg class="cat-svg" viewBox="0 0 140 105" xmlns="http://www.w3.org/2000/svg"><ellipse cx="68" cy="91" rx="34" ry="6" fill="rgba(70, 50, 30, 0.14)" /><g class="cat-body-group">${tail}<g class="leg-back-b"><rect x="36" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="41" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><g class="leg-front-b"><rect x="81" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="86" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><ellipse cx="64" cy="58" rx="30" ry="16" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatPatterns(b)}<g class="leg-back-a"><rect x="42" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="48" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g><g class="leg-front-a"><rect x="87" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="93" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g>${buildCatEars(b)}<circle cx="97" cy="41" r="${b.cheeks ? 17.5 : 16}" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatHeadDetails(b)}<g class="eyes-open"><circle class="eye-track" data-cx="92" data-cy="39" data-max="2.2" cx="92" cy="39" r="2.7" fill="${b.leftEye}" /><circle class="eye-track" data-cx="104" data-cy="39" data-max="2.2" cx="104" cy="39" r="2.7" fill="${b.rightEye}" /></g><g class="eyes-happy" style="display:none"><path d="M89 40 Q92 36 95 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /><path d="M101 40 Q104 36 107 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /></g><polygon points="97,43 100,43 98.5,46" fill="#FF8FA3" /></g></svg>`;
+    return `<svg class="cat-svg" viewBox="0 0 140 105" xmlns="http://www.w3.org/2000/svg"><ellipse cx="68" cy="91" rx="34" ry="6" fill="rgba(70, 50, 30, 0.14)" /><g class="cat-body-group">${tail}<g class="leg-back-b"><rect x="36" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="41" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><g class="leg-front-b"><rect x="81" y="65" width="9" height="22" rx="4.5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="86" cy="87" rx="5.5" ry="3.5" fill="${b.paws}" /></g><ellipse cx="64" cy="58" rx="30" ry="16" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatPatterns(b)}<g class="leg-back-a"><rect x="42" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="48" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g><g class="leg-front-a"><rect x="87" y="66" width="10" height="23" rx="5" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" /><ellipse cx="93" cy="89" rx="6" ry="3.8" fill="${b.paws}" /></g>${buildCatEars(b)}<circle cx="97" cy="41" r="${b.cheeks ? 17.5 : 16}" fill="${b.body}" stroke="${b.stroke}" stroke-width="2" />${buildCatHeadDetails(b)}<g class="eyes-open"><circle class="eye-track glowing-eye" data-cx="92" data-cy="39" data-max="2.2" cx="92" cy="39" r="2.7" fill="${b.leftEye}" /><circle class="eye-track glowing-eye" data-cx="104" data-cy="39" data-max="2.2" cx="104" cy="39" r="2.7" fill="${b.rightEye}" /></g><g class="eyes-happy" style="display:none"><path d="M89 40 Q92 36 95 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /><path d="M101 40 Q104 36 107 40" fill="none" stroke="#3D2C2E" stroke-width="2.2" /></g><polygon points="97,43 100,43 98.5,46" fill="#FF8FA3" /></g></svg>`;
   }
 
-  // Giriş sahnesi kedileri
   function spawnCats() {
     if (!catsStage) return;
     catsStage.innerHTML = "";
@@ -518,7 +682,7 @@
     const match = findCatUnderFood();
     if (dragState.hoveredCat && dragState.hoveredCat !== match) dragState.hoveredCat.el.classList.remove("is-targeted");
     dragState.hoveredCat = match;
-    if (match && statusHint) { match.el.classList.add("is-targeted"); statusHint.textContent = `Harika! ${match.breed.name} mamayı bekliyor — bırakın! 🍲`; }
+    if (match && statusHint) { match.el.classList.add("is-targeted"); statusHint.textContent = currentLang === "en" ? `Great! Drop the food for ${match.breed.name}! 🍲` : `Harika! ${match.breed.name} mamayı bekliyor — bırakın! 🍲`; }
   }
 
   function spawnHeartsAround(el) {
@@ -544,7 +708,7 @@
     if (isSiteUnlocked) return; isSiteUnlocked = true; clearTransitionTimers();
     cat.paused = true; cat.el.classList.remove("is-running"); cat.el.classList.add("is-fed");
     catFood.classList.add("is-consumed"); spawnHeartsAround(cat.el);
-    runCloudTransition({ paw: "🐾", message: "Hoş geldin! Karnı doyan kedi kapıyı açtı.", initialDelay: 600, onMidpoint: () => { showOnlyView(mainSite); introGate.classList.add("is-opening"); } });
+    runCloudTransition({ paw: "🐾", message: currentLang === "en" ? "Welcome! The happy cat opened the door." : "Hoş geldin! Karnı doyan kedi kapıyı açtı.", initialDelay: 600, onMidpoint: () => { showOnlyView(mainSite); introGate.classList.add("is-opening"); } });
   }
 
   catFood?.addEventListener("pointerdown", (e) => {
@@ -597,10 +761,11 @@
       gameState.energy -= 10 * dt;
     } else gameState.energy -= 2 * dt;
     energyFillEl.style.width = `${Math.max(0, gameState.energy)}%`;
-    energyLabelEl.textContent = `⚡ Enerji: %${Math.max(0, Math.ceil(gameState.energy))}`;
+    energyLabelEl.textContent = `⚡ ${Math.max(0, Math.ceil(gameState.energy))}%`;
     if (gameState.energy <= 0) {
       gameState.active = false; sleepZzzEl.hidden = false; gameOverOverlay.hidden = false;
-      gameOverSummary.innerHTML = `Toplam <strong>${gameState.score}</strong> fare yakaladın.`; return;
+      gameOverSummary.innerHTML = currentLang === "en" ? `You caught <strong>${gameState.score}</strong> mice.` : `Toplam <strong>${gameState.score}</strong> fare yakaladın.`;
+      return;
     }
     gameState.mouse.x += gameState.mouse.vx * dt; gameState.mouse.y += gameState.mouse.vy * dt;
     if (gameState.mouse.x < 10 || gameState.mouse.x > aw - 74) gameState.mouse.vx *= -1;
@@ -616,10 +781,10 @@
     gameMouseEl.style.transform = `translate3d(${gameState.mouse.x}px, ${gameState.mouse.y}px, 0)`;
     gameState.rafId = requestAnimationFrame(updateMiniGame);
   }
-  function openMiniGameWithClouds() { navigateWithClouds(miniGameView, "🐭", "Oyun başlıyor!", startMiniGame); }
+  function openMiniGameWithClouds() { navigateWithClouds(miniGameView, "🐭", currentLang === "en" ? "Starting game!" : "Oyun başlıyor!", startMiniGame); }
   openGameBtn?.addEventListener("click", openMiniGameWithClouds);
-  backToCatalogBtn?.addEventListener("click", () => navigateWithClouds(mainSite, "🐾", "Kataloğa dönülüyor..."));
-  gameOverBackBtn?.addEventListener("click", () => navigateWithClouds(mainSite, "🐾", "Kataloğa dönülüyor..."));
+  backToCatalogBtn?.addEventListener("click", () => navigateWithClouds(mainSite, "🐾", currentLang === "en" ? "Returning to catalog..." : "Kataloğa dönülüyor..."));
+  gameOverBackBtn?.addEventListener("click", () => navigateWithClouds(mainSite, "🐾", currentLang === "en" ? "Returning to catalog..." : "Kataloğa dönülüyor..."));
   restartGameBtn?.addEventListener("click", startMiniGame);
 
   const setKey = (e, d) => {
