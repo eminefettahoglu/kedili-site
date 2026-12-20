@@ -72,6 +72,7 @@
     </div>
   </section>
 
+  <!-- Bulut Geçiş Perdesi (Değişmedi) -->
   <div id="cloud-curtain" class="cloud-curtain" aria-hidden="true">
     <div class="cloud-mist"></div>
     <div class="cloud-wing cloud-wing-left cloud-layer-back">
@@ -126,6 +127,7 @@
     </div>
   </div>
 
+  <!-- ANA SİTE -->
   <main id="main-site" class="main-site" hidden>
     <div class="catalog-bg-shapes" aria-hidden="true">
       <div class="bg-blob bg-blob-1"></div>
@@ -137,17 +139,20 @@
 
     <header class="site-header">
       <div class="site-brand">🐾 Kedili Site</div>
-      <nav class="header-actions" aria-label="Site menüsü">
-        <button id="open-map-btn" class="nav-pill nav-map" type="button">🗺️ İstanbul Haritası</button>
-        <button id="open-quiz-btn" class="nav-pill nav-quiz" type="button">🧩 Hangi Kedisin?</button>
-        <button id="open-sound-btn" class="nav-pill nav-sound" type="button">🔊 Miyav Tahtası</button>
-        <button id="open-builder-btn" class="nav-pill nav-builder" type="button">🎨 Kedi Tasarla</button>
-        <button id="open-care-btn" class="nav-pill nav-care" type="button">🩺 Bakım Rehberi</button>
-        <button id="open-game-btn" class="game-nav-btn" type="button">🐭 Fare Oyunu</button>
-        <button id="open-profile-btn" class="profile-nav-btn" type="button">👤 Bilgilerim</button>
-        <button id="theme-toggle-btn" class="replay-btn" type="button">🌙 Gece</button>
-        <button id="replay-intro-btn" class="replay-btn" type="button">Girişi İzle</button>
+
+      <nav class="nav-center-dock" aria-label="Ana bölümler">
+        <button id="open-map-btn" class="dock-link" type="button">🗺️ Harita</button>
+        <button id="open-quiz-btn" class="dock-link" type="button">🧩 Test</button>
+        <button id="open-builder-btn" class="dock-link" type="button">🎨 Tasarla</button>
+        <button id="open-care-btn" class="dock-link" type="button">🩺 Bakım</button>
+        <button id="open-game-btn" class="dock-link dock-link-game" type="button">🐭 Oyun</button>
       </nav>
+
+      <div class="header-right-tools">
+        <button id="open-profile-btn" class="tool-btn tool-profile" type="button">👤 Bilgilerim</button>
+        <button id="theme-toggle-btn" class="tool-btn tool-icon" type="button" title="Gece / Gündüz Modu" aria-label="Gece / Gündüz Modu">🌙</button>
+        <button id="replay-intro-btn" class="tool-btn tool-icon" type="button" title="Girişi Tekrar İzle" aria-label="Girişi Tekrar İzle">↺</button>
+      </div>
     </header>
 
     <section class="breeds-section" aria-label="Kedi Irkları ve Özellikleri">
@@ -166,7 +171,7 @@
       <div class="page-hud">
         <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
         <div class="page-hud-title">👤 Bilgilerim</div>
-        <button class="game-nav-btn" data-go-game type="button">🐭 Fare Oyunu</button>
+        <button class="dock-link dock-link-game" data-go-game type="button">🐭 Oyun</button>
       </div>
       <div class="page-content">
         <div class="visitor-card">
@@ -237,25 +242,7 @@
     </div>
   </section>
 
-  <!-- 4. MİYAV TAHTASI -->
-  <section id="sound-page-view" class="page-view" hidden>
-    <div class="page-shell">
-      <div class="page-hud">
-        <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
-        <div class="page-hud-title">🔊 Kedi Dili &amp; Miyav Tahtası</div>
-        <button class="game-nav-btn" data-go-game type="button">🐭 Fare Oyunu</button>
-      </div>
-      <div class="feature-card">
-        <div class="sound-translation-box">
-          <span class="sound-trans-icon">🐾</span>
-          <span id="sound-trans-text">Bir butona basıp kedinin ne demek istediğini dinle!</span>
-        </div>
-        <div id="soundboard-grid" class="soundboard-grid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. KENDİ KEDİNİ TASARLA -->
+  <!-- 4. KENDİ KEDİNİ TASARLA -->
   <section id="builder-page-view" class="page-view" hidden>
     <div class="page-shell">
       <div class="page-hud">
@@ -329,13 +316,13 @@
     </div>
   </section>
 
-  <!-- 6. BAKIM VE İLK YARDIM REHBERİ -->
+  <!-- 5. BAKIM VE İLK YARDIM REHBERİ -->
   <section id="care-page-view" class="page-view" hidden>
     <div class="page-shell">
       <div class="page-hud">
         <button class="game-back-btn" data-go-catalog type="button">← Kataloğa Dön</button>
         <div class="page-hud-title">🩺 Kedi Bakımı &amp; İlk Yardım</div>
-        <button class="game-nav-btn" data-go-game type="button">🐭 Fare Oyunu</button>
+        <button class="dock-link dock-link-game" data-go-game type="button">🐭 Oyun</button>
       </div>
       <div class="care-grid">
         <article class="feature-card care-box care-safe">

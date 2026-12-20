@@ -14,17 +14,15 @@
   const profilePageView = document.getElementById("profile-page-view");
   const mapPageView = document.getElementById("map-page-view");
   const quizPageView = document.getElementById("quiz-page-view");
-  const soundPageView = document.getElementById("sound-page-view");
   const builderPageView = document.getElementById("builder-page-view");
   const carePageView = document.getElementById("care-page-view");
   const miniGameView = document.getElementById("mini-game-view");
 
-  const ALL_OVERLAY_VIEWS = [mainSite, profilePageView, mapPageView, quizPageView, soundPageView, builderPageView, carePageView, miniGameView];
+  const ALL_OVERLAY_VIEWS = [mainSite, profilePageView, mapPageView, quizPageView, builderPageView, carePageView, miniGameView];
 
   const openProfileBtn = document.getElementById("open-profile-btn");
   const openMapBtn = document.getElementById("open-map-btn");
   const openQuizBtn = document.getElementById("open-quiz-btn");
-  const openSoundBtn = document.getElementById("open-sound-btn");
   const openBuilderBtn = document.getElementById("open-builder-btn");
   const openCareBtn = document.getElementById("open-care-btn");
   const openGameBtn = document.getElementById("open-game-btn");
@@ -100,7 +98,6 @@
   if (openProfileBtn) openProfileBtn.addEventListener("click", () => navigateWithClouds(profilePageView, "👤", "Bilgilerim sayfası açılıyor..."));
   if (openMapBtn) openMapBtn.addEventListener("click", () => navigateWithClouds(mapPageView, "🗺️", "İstanbul Kedi Haritası açılıyor...", initIstanbulMap));
   if (openQuizBtn) openQuizBtn.addEventListener("click", () => navigateWithClouds(quizPageView, "🧩", "Hangi Kedisin testi başlıyor...", renderQuizStep));
-  if (openSoundBtn) openSoundBtn.addEventListener("click", () => navigateWithClouds(soundPageView, "🔊", "Miyav Tahtası açılıyor..."));
   if (openBuilderBtn) openBuilderBtn.addEventListener("click", () => navigateWithClouds(builderPageView, "🎨", "Kedi Tasarım Atölyesi açılıyor...", renderBuilderCat));
   if (openCareBtn) openCareBtn.addEventListener("click", () => navigateWithClouds(carePageView, "🩺", "Kedi Bakımı Rehberi açılıyor..."));
 
@@ -116,7 +113,7 @@
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark-mode");
-      themeToggleBtn.textContent = isDark ? "☀️ Gündüz" : "🌙 Gece";
+      themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
       showSideBubble(isDark ? "Uyku vakti mi? Gözlerim parlıyor! 🌙" : "Günaydın! Güneş çıktı! ☀️", false);
     });
   }
@@ -208,43 +205,6 @@
     }));
   }
   document.getElementById("restart-quiz-btn")?.addEventListener("click", () => { quizIndex = 0; quizScores = {}; renderQuizStep(); });
-
-  // Miyav Tahtası
-  const SOUND_BOARD_ITEMS = [
-    { emoji: "🍲", title: "Açım Miyavı", trans: "\"Mama kabımın dibi görünüyor, acil takviye!\"", f1: 580, f2: 920, f3: 520, type: "triangle", dur: 0.42 },
-    { emoji: "💛", title: "Sev Beni Mırlaması", trans: "\"Şu an hayat çok güzel, devam et.\"", f1: 120, f2: 145, f3: 115, type: "sine", dur: 0.55 },
-    { emoji: "😾", title: "Kızgın Hıslama", trans: "\"Kişisel alanıma fazla yaklaştın!\"", f1: 420, f2: 260, f3: 380, type: "sawtooth", dur: 0.34 },
-    { emoji: "🐦", title: "Oyun Cıvıltısı", trans: "\"Camın dışında bir kuş gördüm!\"", f1: 950, f2: 1250, f3: 980, type: "triangle", dur: 0.2 },
-    { emoji: "👋", title: "Merhaba Miyavı", trans: "\"Eve gelmene çok sevindim!\"", f1: 660, f2: 880, f3: 690, type: "triangle", dur: 0.28 },
-    { emoji: "🌙", title: "Gece Koşturmacası", trans: "\"Saat 03:00 oldu, sprint vakti!\"", f1: 740, f2: 1080, f3: 600, type: "triangle", dur: 0.3 },
-  ];
-
-  function playCustomCatSound(it) {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!sideCatState.audioCtx) sideCatState.audioCtx = new AC();
-      const ctx = sideCatState.audioCtx; if (ctx.state === "suspended") ctx.resume();
-      const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
-      osc.type = it.type; osc.frequency.setValueAtTime(it.f1, now);
-      osc.frequency.exponentialRampToValueAtTime(it.f2, now + it.dur * 0.45);
-      osc.frequency.exponentialRampToValueAtTime(it.f3, now + it.dur);
-      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.14, now + 0.04); g.gain.exponentialRampToValueAtTime(0.001, now + it.dur);
-      osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + it.dur + 0.02);
-    } catch {}
-  }
-
-  function initSoundboard() {
-    const grid = document.getElementById("soundboard-grid"), txt = document.getElementById("sound-trans-text");
-    if (!grid) return;
-    grid.innerHTML = "";
-    SOUND_BOARD_ITEMS.forEach((it) => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "sound-btn";
-      b.innerHTML = `<span class="sound-emoji">${it.emoji}</span><strong>${it.title}</strong>`;
-      b.addEventListener("click", () => { playCustomCatSound(it); if (txt) txt.textContent = it.trans; });
-      grid.appendChild(b);
-    });
-  }
 
   // Kendi Kedini Tasarla
   const CAT_NAMES = ["Pamuk", "Mırmır", "Lokum", "Zeytin", "Tarçın", "Duman", "Pati", "Boncuk", "Badem", "Karamel", "Mia", "Luna", "Gofret", "Sütlaç", "Fındık", "Bıdık", "Maya", "Bulut"];
@@ -516,7 +476,6 @@
 
   spawnCats();
   renderBreeds();
-  initSoundboard();
   renderBuilderCat();
   requestAnimationFrame(animateCats);
 })();
